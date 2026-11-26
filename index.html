@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — 박찬미</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23faf8f5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='21' fill='%23c82820'%3EP%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="portfolio-main">
+    <!-- Page 1: Hero Landing (개인1.jpg) -->
+    <section id="home" class="landing" aria-label="Portfolio Landing">
+      <div class="hero-stage">
+        <header class="site-header">
+          <nav class="site-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li class="nav-item">
+                <a href="#profile" class="nav-link is-active" data-section="profile" aria-current="page">Profile</a>
+              </li>
+              <li class="nav-item">
+                <a href="#branding" class="nav-link" data-section="branding">Branding</a>
+              </li>
+              <li class="nav-item">
+                <a href="#redesign" class="nav-link" data-section="redesign">Redesign</a>
+              </li>
+              <li class="nav-item">
+                <a href="#appdesign" class="nav-link" data-section="appdesign">Appdesign</a>
+              </li>
+              <li class="nav-item">
+                <a href="#clonecoding" class="nav-link" data-section="clonecoding">Clonecoding</a>
+              </li>
+            </ul>
+          </nav>
+        </header>
+
+        <div class="hero-visual" aria-label="Portfolio Artwork">
+          <h1 class="sr-only">Portfolio</h1>
+          <img
+            src="assets/linen-bg.jpg"
+            alt="레이스 장식이 있는 리넨 원단 배경"
+            class="layer-linen"
+            width="1920"
+            height="1080"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <img
+            src="assets/portfolio-title.jpg"
+            alt="붉은 실로 수놓은 Portfolio 레터링"
+            class="layer-title"
+            width="1920"
+            height="1080"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2: Profile (개인2.png) -->
+    <section id="profile" class="profile-section reveal-section" aria-label="Profile">
+      <div class="profile-stage">
+        <div class="profile-grid">
+          <!-- Left Column: Bio, Photo (Star-Pinned), Contact Tag -->
+          <div class="profile-left">
+            <p class="profile-intro">
+              아이디어를 행동으로,가능성을 디자인으로<br />
+              만드는 디자이너 <strong>박찬미입니다</strong>
+            </p>
+
+            <div class="photo-pinned-wrap">
+              <div class="photo-frame" aria-label="프로필 사진 영역"></div>
+
+              <!-- Embroidered Cross-Stitch Star 1 (Top-Left corner pinning photo to page) -->
+              <svg
+                class="photo-star photo-star--tl"
+                viewBox="0 0 160 160"
+                aria-hidden="true"
+              >
+                <path
+                  class="star-stitch-under"
+                  d="M61.4 11.4L68.6 18.6M71.4 11.4L78.6 18.6M61.4 21.4L68.6 28.6M71.4 21.4L78.6 28.6M61.4 31.4L68.6 38.6M81.4 31.4L88.6 38.6M61.4 41.4L68.6 48.6M81.4 41.4L88.6 48.6M91.4 41.4L98.6 48.6M121.4 41.4L128.6 48.6M131.4 41.4L138.6 48.6M141.4 41.4L148.6 48.6M51.4 51.4L58.6 58.6M61.4 51.4L68.6 58.6M91.4 51.4L98.6 58.6M101.4 51.4L108.6 58.6M111.4 51.4L118.6 58.6M121.4 51.4L128.6 58.6M131.4 51.4L138.6 58.6M141.4 51.4L148.6 58.6M11.4 61.4L18.6 68.6M21.4 61.4L28.6 68.6M31.4 61.4L38.6 68.6M41.4 61.4L48.6 68.6M51.4 61.4L58.6 68.6M121.4 61.4L128.6 68.6M131.4 61.4L138.6 68.6M11.4 71.4L18.6 78.6M21.4 71.4L28.6 78.6M31.4 71.4L38.6 78.6M111.4 71.4L118.6 78.6M121.4 71.4L128.6 78.6M31.4 81.4L38.6 88.6M41.4 81.4L48.6 88.6M101.4 81.4L108.6 88.6M111.4 81.4L118.6 88.6M51.4 91.4L58.6 98.6M111.4 91.4L118.6 98.6M51.4 101.4L58.6 108.6M81.4 101.4L88.6 108.6M111.4 101.4L118.6 108.6M41.4 111.4L48.6 118.6M51.4 111.4L58.6 118.6M71.4 111.4L78.6 118.6M81.4 111.4L88.6 118.6M91.4 111.4L98.6 118.6M101.4 111.4L108.6 118.6M121.4 111.4L128.6 118.6M41.4 121.4L48.6 128.6M51.4 121.4L58.6 128.6M61.4 121.4L68.6 128.6M71.4 121.4L78.6 128.6M101.4 121.4L108.6 128.6M111.4 121.4L118.6 128.6M121.4 121.4L128.6 128.6M41.4 131.4L48.6 138.6M51.4 131.4L58.6 138.6M121.4 131.4L128.6 138.6M41.4 141.4L48.6 148.6"
+                />
+                <path
+                  class="star-stitch-over"
+                  d="M68.6 11.4L61.4 18.6M78.6 11.4L71.4 18.6M68.6 21.4L61.4 28.6M78.6 21.4L71.4 28.6M68.6 31.4L61.4 38.6M88.6 31.4L81.4 38.6M68.6 41.4L61.4 48.6M88.6 41.4L81.4 48.6M98.6 41.4L91.4 48.6M128.6 41.4L121.4 48.6M138.6 41.4L131.4 48.6M148.6 41.4L141.4 48.6M58.6 51.4L51.4 58.6M68.6 51.4L61.4 58.6M98.6 51.4L91.4 58.6M108.6 51.4L101.4 58.6M118.6 51.4L111.4 58.6M128.6 51.4L121.4 58.6M138.6 51.4L131.4 58.6M148.6 51.4L141.4 58.6M18.6 61.4L11.4 68.6M28.6 61.4L21.4 68.6M38.6 61.4L31.4 68.6M48.6 61.4L41.4 68.6M58.6 61.4L51.4 68.6M128.6 61.4L121.4 68.6M138.6 61.4L131.4 68.6M18.6 71.4L11.4 78.6M28.6 71.4L21.4 78.6M38.6 71.4L31.4 78.6M118.6 71.4L111.4 78.6M128.6 71.4L121.4 78.6M38.6 81.4L31.4 88.6M48.6 81.4L41.4 88.6M108.6 81.4L101.4 88.6M118.6 81.4L111.4 88.6M58.6 91.4L51.4 98.6M118.6 91.4L111.4 98.6M58.6 101.4L51.4 108.6M88.6 101.4L81.4 108.6M118.6 101.4L111.4 108.6M48.6 111.4L41.4 118.6M58.6 111.4L51.4 118.6M78.6 111.4L71.4 118.6M88.6 111.4L81.4 118.6M98.6 111.4L91.4 118.6M108.6 111.4L101.4 118.6M128.6 111.4L121.4 118.6M48.6 121.4L41.4 128.6M58.6 121.4L51.4 128.6M68.6 121.4L61.4 128.6M78.6 121.4L71.4 128.6M108.6 121.4L101.4 128.6M118.6 121.4L111.4 128.6M128.6 121.4L121.4 128.6M48.6 131.4L41.4 138.6M58.6 131.4L51.4 138.6M128.6 131.4L121.4 138.6M48.6 141.4L41.4 148.6"
+                />
+              </svg>
+
+              <!-- Embroidered Cross-Stitch Star 2 (Bottom-Right corner pinning photo to page) -->
+              <svg
+                class="photo-star photo-star--br"
+                viewBox="0 0 130 130"
+                aria-hidden="true"
+              >
+                <path
+                  class="star-stitch-under"
+                  d="M71.4 11.4L78.6 18.6M71.4 21.4L78.6 28.6M11.4 31.4L18.6 38.6M21.4 31.4L28.6 38.6M61.4 31.4L68.6 38.6M71.4 31.4L78.6 38.6M21.4 41.4L28.6 48.6M31.4 41.4L38.6 48.6M41.4 41.4L48.6 48.6M51.4 41.4L58.6 48.6M61.4 41.4L68.6 48.6M71.4 41.4L78.6 48.6M81.4 41.4L88.6 48.6M31.4 51.4L38.6 58.6M41.4 51.4L48.6 58.6M51.4 51.4L58.6 58.6M61.4 51.4L68.6 58.6M71.4 51.4L78.6 58.6M81.4 51.4L88.6 58.6M91.4 51.4L98.6 58.6M101.4 51.4L108.6 58.6M41.4 61.4L48.6 68.6M51.4 61.4L58.6 68.6M61.4 61.4L68.6 68.6M71.4 61.4L78.6 68.6M81.4 61.4L88.6 68.6M91.4 61.4L98.6 68.6M101.4 61.4L108.6 68.6M111.4 61.4L118.6 68.6M31.4 71.4L38.6 78.6M41.4 71.4L48.6 78.6M51.4 71.4L58.6 78.6M61.4 71.4L68.6 78.6M71.4 71.4L78.6 78.6M81.4 71.4L88.6 78.6M91.4 71.4L98.6 78.6M31.4 81.4L38.6 88.6M41.4 81.4L48.6 88.6M51.4 81.4L58.6 88.6M61.4 81.4L68.6 88.6M71.4 81.4L78.6 88.6M81.4 81.4L88.6 88.6M21.4 91.4L28.6 98.6M31.4 91.4L38.6 98.6M41.4 91.4L48.6 98.6M61.4 91.4L68.6 98.6M71.4 91.4L78.6 98.6M81.4 91.4L88.6 98.6M71.4 101.4L78.6 108.6M81.4 101.4L88.6 108.6M81.4 111.4L88.6 118.6"
+                />
+                <path
+                  class="star-stitch-over"
+                  d="M78.6 11.4L71.4 18.6M78.6 21.4L71.4 28.6M18.6 31.4L11.4 38.6M28.6 31.4L21.4 38.6M68.6 31.4L61.4 38.6M78.6 31.4L71.4 38.6M28.6 41.4L21.4 48.6M38.6 41.4L31.4 48.6M48.6 41.4L41.4 48.6M58.6 41.4L51.4 48.6M68.6 41.4L61.4 48.6M78.6 41.4L71.4 48.6M88.6 41.4L81.4 48.6M38.6 51.4L31.4 58.6M48.6 51.4L41.4 58.6M58.6 51.4L51.4 58.6M68.6 51.4L61.4 58.6M78.6 51.4L71.4 58.6M88.6 51.4L81.4 58.6M98.6 51.4L91.4 58.6M108.6 51.4L101.4 58.6M48.6 61.4L41.4 68.6M58.6 61.4L51.4 68.6M68.6 61.4L61.4 68.6M78.6 61.4L71.4 68.6M88.6 61.4L81.4 68.6M98.6 61.4L91.4 68.6M108.6 61.4L101.4 68.6M118.6 61.4L111.4 68.6M38.6 71.4L31.4 78.6M48.6 71.4L41.4 78.6M58.6 71.4L51.4 78.6M68.6 71.4L61.4 78.6M78.6 71.4L71.4 78.6M88.6 71.4L81.4 78.6M98.6 71.4L91.4 78.6M38.6 81.4L31.4 88.6M48.6 81.4L41.4 88.6M58.6 81.4L51.4 88.6M68.6 81.4L61.4 88.6M78.6 81.4L71.4 88.6M88.6 81.4L81.4 88.6M28.6 91.4L21.4 98.6M38.6 91.4L31.4 98.6M48.6 91.4L41.4 98.6M68.6 91.4L61.4 98.6M78.6 91.4L71.4 98.6M88.6 91.4L81.4 98.6M78.6 101.4L71.4 108.6M88.6 101.4L81.4 108.6M88.6 111.4L81.4 118.6"
+                />
+              </svg>
+            </div>
+
+            <div class="contact-tag" aria-label="연락처">
+              <svg class="tag-seam tag-seam--left" viewBox="0 0 8 136" aria-hidden="true">
+                <line
+                  x1="4"
+                  y1="3"
+                  x2="4"
+                  y2="133"
+                  stroke="#b80f0a"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                  stroke-dasharray="9 9"
+                />
+              </svg>
+              <dl class="contact-list">
+                <div class="contact-row">
+                  <dt>Call</dt>
+                  <dd><a href="tel:010-3071-2569">010-3071-2569</a></dd>
+                </div>
+                <div class="contact-row">
+                  <dt>Email</dt>
+                  <dd><a href="mailto:bchanmi06@naver.com">bchanmi06@naver.com</a></dd>
+                </div>
+              </dl>
+              <svg class="tag-seam tag-seam--right" viewBox="0 0 8 136" aria-hidden="true">
+                <line
+                  x1="4"
+                  y1="3"
+                  x2="4"
+                  y2="133"
+                  stroke="#b80f0a"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                  stroke-dasharray="9 9"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Column: Education, Certifications, Tools -->
+          <div class="profile-right">
+            <!-- Education -->
+            <div class="info-block info-block--education">
+              <div class="info-heading" data-stitch-group>
+                <h2>Education</h2>
+                <span class="stitch-rule" data-scroll-stitch aria-hidden="true"></span>
+                <svg class="stitch-end" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" />
+                </svg>
+              </div>
+              <ul class="timeline-list">
+                <li class="timeline-item">
+                  <span class="timeline-dash" aria-hidden="true"></span>
+                  <span class="timeline-text">AIX 아카데미 웹디자인 수료</span>
+                  <time class="timeline-date">2026. 12</time>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dash" aria-hidden="true"></span>
+                  <span class="timeline-text">대전대학교 커뮤니케이션디자인학과 졸업</span>
+                  <time class="timeline-date">2026. 02</time>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dash" aria-hidden="true"></span>
+                  <span class="timeline-text">무주고등학교 졸업</span>
+                  <time class="timeline-date">2022. 02</time>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Certifications -->
+            <div class="info-block info-block--certifications">
+              <div class="info-heading" data-stitch-group>
+                <h2>Certifications</h2>
+                <span class="stitch-rule" data-scroll-stitch aria-hidden="true"></span>
+                <svg class="stitch-end" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" />
+                </svg>
+              </div>
+              <ul class="timeline-list">
+                <li class="timeline-item">
+                  <span class="timeline-dash" aria-hidden="true"></span>
+                  <span class="timeline-text">그래픽기술자격 일러스트 (GTQi) 1급</span>
+                  <time class="timeline-date">2022. 02</time>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dash" aria-hidden="true"></span>
+                  <span class="timeline-text">그래픽기술자격 (GTQ) 1급</span>
+                  <time class="timeline-date">2026. 02</time>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dash" aria-hidden="true"></span>
+                  <span class="timeline-text">컴퓨터그래픽스 필기</span>
+                  <time class="timeline-date">2022. 02</time>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dash" aria-hidden="true"></span>
+                  <span class="timeline-text">웹디자인개발 기능사 필기</span>
+                  <time class="timeline-date">2026. 02</time>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Tools -->
+            <div class="info-block info-block--tools">
+              <div class="info-heading" data-stitch-group>
+                <h2>Tools</h2>
+                <span class="stitch-rule" data-scroll-stitch aria-hidden="true"></span>
+                <svg class="stitch-end" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" />
+                </svg>
+              </div>
+              <div class="tools-columns">
+                <ul class="tools-list">
+                  <li class="tool-item">
+                    <span class="tool-marks" aria-label="숙련도 3점 만점에 3점">
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                    </span>
+                    <span class="tool-name">Adobe Illustrator (Firefly)</span>
+                  </li>
+                  <li class="tool-item">
+                    <span class="tool-marks" aria-label="숙련도 3점 만점에 2점">
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="tool-name">Adobe Photoshop</span>
+                  </li>
+                  <li class="tool-item">
+                    <span class="tool-marks" aria-label="숙련도 3점 만점에 3점">
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                    </span>
+                    <span class="tool-name">Figma</span>
+                  </li>
+                  <li class="tool-item">
+                    <span class="tool-marks" aria-label="숙련도 3점 만점에 1점">
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark" aria-hidden="true"></span>
+                      <span class="x-mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="tool-name">HTML / CSS</span>
+                  </li>
+                  <li class="tool-item">
+                    <span class="tool-marks" aria-label="숙련도 3점 만점에 2점">
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="tool-name">Adobe After Effects</span>
+                  </li>
+                </ul>
+
+                <ul class="tools-list">
+                  <li class="tool-item">
+                    <span class="tool-marks" aria-label="숙련도 3점 만점에 2점">
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="tool-name">Adobe Premiere Pro</span>
+                  </li>
+                  <li class="tool-item">
+                    <span class="tool-marks" aria-label="숙련도 3점 만점에 3점">
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                    </span>
+                    <span class="tool-name">Adobe InDesign</span>
+                  </li>
+                  <li class="tool-item">
+                    <span class="tool-marks" aria-label="숙련도 3점 만점에 2점">
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="tool-name">Codex</span>
+                  </li>
+                  <li class="tool-item">
+                    <span class="tool-marks" aria-label="숙련도 3점 만점에 2점">
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="tool-name">Midjourney / Higgsfield</span>
+                  </li>
+                  <li class="tool-item">
+                    <span class="tool-marks" aria-label="숙련도 3점 만점에 3점">
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                      <span class="x-mark is-filled" aria-hidden="true"></span>
+                    </span>
+                    <span class="tool-name">Notion</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3: Portfolio Overview (개인3.jpg) -->
+    <section id="branding" class="gallery-section reveal-section" aria-label="Portfolio Overview">
+      <div class="gallery-stage">
+        <div class="gallery-header">
+          <h2 class="sr-only">Portfolio</h2>
+          <svg
+            class="gallery-xstitch-title"
+            data-xstitch-word="PORTFOLIO"
+            viewBox="-150 -24 1254 156"
+            role="img"
+            aria-label="PORTFOLIO"
+          >
+            <path
+              class="xstitch-lead-thread"
+              data-thread-scroll
+              pathLength="100"
+              d="M -146 -4 C -114 48, -94 126, -44 120 C -2 114, -46 42, -14 32 C 4 26, -8 76, 2.3 84"
+            />
+            <g class="xstitch-letters"></g>
+          </svg>
+          <span class="gallery-stitch-line" data-scroll-stitch aria-hidden="true"></span>
+        </div>
+
+        <div class="gallery-grid">
+          <a href="#redesign" class="gallery-card" aria-label="HALO 패키지 디자인 보기">
+            <img
+              src="assets/card-1.jpg"
+              alt="HALO UV Scalp Defense Spray 및 패키지 디자인"
+              width="405"
+              height="439"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <a href="#project-mugunghwa" class="gallery-card" aria-label="HALO 상세페이지 디자인 보기">
+            <img
+              src="assets/card-2.jpg"
+              alt="HALO 퀵 쿨링 선스틱 상세페이지 디자인"
+              width="405"
+              height="439"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <a href="#appdesign" class="gallery-card" aria-label="MacBook Mockup 웹 디자인 보기">
+            <img
+              src="assets/card-3.jpg"
+              alt="MacBook 웹페이지 목업"
+              width="405"
+              height="439"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <a href="#clonecoding" class="gallery-card" aria-label="Kodak 반응형 멀티 디바이스 웹 디자인 보기">
+            <img
+              src="assets/card-4.jpg"
+              alt="Kodak 반응형 멀티 디바이스 웹 디자인 목업"
+              width="405"
+              height="439"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: 개인작품 1 — 진주남강유등축제 (개인작품1.jpg) -->
+    <section
+      id="redesign"
+      class="work-slide work-slide--jinju reveal-section"
+      data-surface="dark"
+      aria-label="진주남강유등축제 브랜딩 및 포스터 디자인"
+    >
+      <h2 class="sr-only">진주남강유등축제 — Branding · 개인 프로젝트 100% · 26.03 · 일주일</h2>
+      <div class="work-slide-media">
+        <img
+          src="assets/work-1.jpg"
+          alt="2026 진주남강 유등축제 포스터 디자인 및 프로젝트 소개"
+          class="work-slide-img"
+          width="1920"
+          height="1080"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <!-- Page 5: 개인작품 2 — 무궁화의 날 (개인작품2.jpg) -->
+    <section
+      id="project-mugunghwa"
+      class="work-slide work-slide--mugunghwa reveal-section"
+      data-surface="light"
+      aria-label="무궁화의 날 브랜딩 및 그래픽 디자인"
+    >
+      <h2 class="sr-only">무궁화의 날 — Branding · 개인 프로젝트 100% · 26.03 · 이주일</h2>
+      <div class="work-slide-media">
+        <img
+          src="assets/work-2.jpg"
+          alt="무궁화의 날 8월 8일 그래픽 포스터 2종 및 프로젝트 소개"
+          class="work-slide-img"
+          width="1920"
+          height="1080"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <!-- Page 6: 개인작품 3 — Trico (개인작품3.jpg) -->
+    <section
+      id="appdesign"
+      class="work-slide work-slide--trico reveal-section"
+      data-surface="dark"
+      aria-label="Trico 위빙 브랜드 아이덴티티"
+    >
+      <h2 class="sr-only">Trico Weaving Brand — Branding · 개인 프로젝트 100% · 26.03 · 한달</h2>
+      <div class="work-slide-media">
+        <img
+          src="assets/work-3.jpg"
+          alt="Trico 위빙 브랜드 패키지, 행택 및 직조 라벨 아이덴티티"
+          class="work-slide-img"
+          width="1920"
+          height="1080"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <!-- Page 7: 개인작품 4 — Melos (개인작품4.jpg) -->
+    <section
+      id="clonecoding"
+      class="work-slide work-slide--melos reveal-section"
+      data-surface="light"
+      aria-label="Melos 프리미엄 허니 페어링 브랜딩"
+    >
+      <h2 class="sr-only">Melos — Branding · 개인 프로젝트 100% · 26.04 · 일주일</h2>
+      <div class="work-slide-media">
+        <img
+          src="assets/work-4.jpg"
+          alt="Melos 프리미엄 허니 페어링 브랜드 타이포그래피 및 일러스트"
+          class="work-slide-img"
+          width="1920"
+          height="1080"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <!-- Fabric Seam Transition: Works -> Outro -->
+    <div class="fabric-seam fabric-seam--minimal" data-stitch-group aria-hidden="true">
+      <div class="fabric-seam-inner">
+        <span class="fabric-seam-line" data-scroll-stitch></span>
+        <svg class="fabric-seam-center-x stitch-end" viewBox="0 0 12 12">
+          <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" />
+        </svg>
+        <span class="fabric-seam-line fabric-seam-line--right" data-scroll-stitch></span>
+      </div>
+    </div>
+
+    <!-- Page 8: Closing Outro (개인8.jpg) -->
+    <section id="outro" class="outro-section reveal-section" aria-label="Designer Park Chan Mi">
+      <div class="outro-stage">
+        <div class="hero-visual">
+          <img
+            src="assets/linen-bg.jpg"
+            alt="레이스 장식이 있는 리넨 원단 배경"
+            class="outro-linen"
+            width="1920"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="assets/outro-title.png"
+            alt="붉은 실로 수놓은 Designer Park Chan Mi 레터링"
+            class="outro-title"
+            width="1920"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Right-Edge Vertical Red Stitch Scroll Tracker -->
+  <aside class="stitch-tracker" aria-label="페이지 스크롤 진행 바">
+    <div class="stitch-tracker-rail">
+      <span class="stitch-tracker-base" aria-hidden="true"></span>
+      <span class="stitch-tracker-thread" aria-hidden="true"></span>
+      <span class="stitch-tracker-needle" aria-hidden="true">
+        <svg viewBox="0 0 14 26" width="14" height="26">
+          <ellipse cx="7" cy="4.2" rx="1.65" ry="2.7" fill="none" stroke="currentColor" stroke-width="1.35" />
+          <path d="M7 7L7 23.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" />
+          <path d="M5.6 20.5L7 24.5L8.4 20.5" fill="currentColor" />
+        </svg>
+      </span>
+      <nav class="stitch-tracker-stops" aria-label="섹션 바로가기">
+        <button type="button" class="tracker-stop" data-target="home" aria-label="Home으로 이동">
+          <span class="tracker-label">Home</span>
+          <span class="tracker-knot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tracker-stop" data-target="profile" aria-label="Profile로 이동">
+          <span class="tracker-label">Profile</span>
+          <span class="tracker-knot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tracker-stop" data-target="branding" aria-label="Portfolio로 이동">
+          <span class="tracker-label">Portfolio</span>
+          <span class="tracker-knot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tracker-stop" data-target="redesign" aria-label="Works로 이동">
+          <span class="tracker-label">Works</span>
+          <span class="tracker-knot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tracker-stop" data-target="outro" aria-label="Outro로 이동">
+          <span class="tracker-label">Outro</span>
+          <span class="tracker-knot" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </div>
+  </aside>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

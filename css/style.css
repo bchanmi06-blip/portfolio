@@ -1,0 +1,1477 @@
+:root {
+  --bg-page: #ffffff;
+  --bg-charcoal: #2e2e2e;
+  --nav-active: #50463a;
+  --nav-inactive: #a8a39d;
+  --nav-hover: #6e6459;
+  --stitch-red: #b10e0b;
+  --ink-strong: #1a1a1a;
+  --ink-card-body: #262626;
+  --ink-body: #666666;
+  --ink-date: #555555;
+  --x-muted: #d2d2d2;
+  --photo-bg: #ededed;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+  --font-script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  width: 100%;
+  background-color: var(--bg-page);
+  color: var(--nav-active);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.portfolio-main {
+  width: 100%;
+  background-color: var(--bg-page);
+}
+
+/* ==========================================================================
+   Page 1: Hero Landing (개인1.jpg)
+   ========================================================================== */
+.landing,
+.outro-section {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-page);
+}
+
+.hero-stage,
+.outro-stage {
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  background-color: var(--bg-page);
+  user-select: none;
+}
+
+/* Top-right navigation aligned precisely to 개인1.jpg */
+.site-header {
+  position: absolute;
+  top: 6.4%;
+  right: 7.45%;
+  z-index: 10;
+}
+
+.nav-list {
+  display: flex;
+  align-items: baseline;
+  list-style: none;
+  gap: 4.25cqw;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.32cqw;
+  font-size: clamp(12px, 0.96cqw, 20px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--nav-inactive);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: max(1px, 0.08cqw);
+  background-color: var(--nav-active);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  opacity: 0;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--nav-hover);
+  outline: none;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 0.45;
+}
+
+.nav-link.is-active {
+  color: var(--nav-active);
+  font-weight: 400;
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Layered linen fabric + embroidered typography */
+.hero-visual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.layer-linen,
+.layer-title,
+.outro-linen,
+.outro-title {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.layer-linen,
+.outro-linen {
+  z-index: 1;
+}
+
+.layer-linen {
+  animation: linenFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.layer-title {
+  z-index: 2;
+  mix-blend-mode: multiply;
+  transform: translateY(1.95%) scale(0.963);
+  animation: stitchReveal 1.25s cubic-bezier(0.37, 0.08, 0.55, 1) 0.15s both;
+}
+
+@keyframes linenFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stitchReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 78% 0 0);
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+    clip-path: inset(0 21% 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes stitchRevealFull {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ==========================================================================
+   Page 2: Profile (개인2.png)
+   ========================================================================== */
+.profile-section {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-page);
+}
+
+.profile-stage {
+  width: 100%;
+  max-width: 1920px;
+  container-type: inline-size;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 43.2cqw 39.2cqw;
+  align-items: start;
+  padding: 7.1cqw 10.4cqw 4.8cqw 7.2cqw;
+}
+
+.profile-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.photo-pinned-wrap {
+  position: relative;
+  margin-top: 3.2cqw;
+  width: 18.8cqw;
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 361 / 466;
+  background-color: var(--photo-bg);
+  overflow: hidden;
+}
+
+/* Embroidered cross-stitch red stars pinning the photo corners onto the page */
+.photo-star {
+  position: absolute;
+  z-index: 3;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  overflow: visible;
+  filter: drop-shadow(0 1.5px 2px rgba(72, 10, 8, 0.24));
+}
+
+.photo-star--tl {
+  width: 6.8cqw;
+  min-width: 78px;
+  top: -2.4cqw;
+  left: -2.6cqw;
+}
+
+.photo-star--br {
+  width: 5.2cqw;
+  min-width: 62px;
+  bottom: -1.9cqw;
+  right: -2.1cqw;
+}
+
+.star-stitch-under,
+.star-stitch-over {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.48s ease;
+}
+
+.star-stitch-under {
+  stroke: #8c0c09;
+  stroke-width: 2.55;
+}
+
+.star-stitch-over {
+  stroke: #c41510;
+  stroke-width: 2.25;
+}
+
+.profile-section.is-visible .photo-star--tl .star-stitch-under {
+  opacity: 1;
+  transition-delay: 0.22s;
+}
+
+.profile-section.is-visible .photo-star--tl .star-stitch-over {
+  opacity: 1;
+  transition-delay: 0.42s;
+}
+
+.profile-section.is-visible .photo-star--br .star-stitch-under {
+  opacity: 1;
+  transition-delay: 0.36s;
+}
+
+.profile-section.is-visible .photo-star--br .star-stitch-over {
+  opacity: 1;
+  transition-delay: 0.56s;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-stitch-border {
+  position: absolute;
+  inset: 0.73cqw 0.88cqw;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, var(--stitch-red) 0 0.42cqw, transparent 0.42cqw 0.94cqw),
+    repeating-linear-gradient(90deg, var(--stitch-red) 0 0.42cqw, transparent 0.42cqw 0.94cqw),
+    repeating-linear-gradient(180deg, var(--stitch-red) 0 0.42cqw, transparent 0.42cqw 0.94cqw),
+    repeating-linear-gradient(180deg, var(--stitch-red) 0 0.42cqw, transparent 0.42cqw 0.94cqw);
+  background-size:
+    100% max(1.5px, 0.085cqw),
+    100% max(1.5px, 0.085cqw),
+    max(1.5px, 0.085cqw) 100%,
+    max(1.5px, 0.085cqw) 100%;
+  background-position: top left, bottom left, top left, top right;
+  background-repeat: no-repeat;
+}
+
+.profile-intro {
+  margin-top: 0;
+  padding-left: 0;
+  font-size: clamp(18px, 1.98cqw, 38px);
+  font-weight: 400;
+  line-height: 1.46;
+  letter-spacing: -0.025em;
+  color: var(--ink-strong);
+  word-break: keep-all;
+}
+
+.profile-intro strong {
+  font-weight: 700;
+}
+
+.contact-tag {
+  position: relative;
+  margin-top: 3.15cqw;
+  margin-left: 0;
+  width: 19.0cqw;
+  min-width: 270px;
+  padding: 1.5cqw 1.85cqw 1.5cqw 1.95cqw;
+  border-radius: 3px;
+  background-color: #f4efe6;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(164, 148, 126, 0.085) 0 1px,
+      transparent 1px 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(164, 148, 126, 0.095) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(226, 217, 202, 0.25));
+  box-shadow:
+    inset 0 0 0 1px rgba(215, 205, 190, 0.65),
+    0 1px 3px rgba(90, 76, 58, 0.06);
+}
+
+.tag-seam {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  height: calc(100% + 6px);
+  width: max(6px, 0.42cqw);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.tag-seam--left {
+  left: 0.72cqw;
+}
+
+.tag-seam--right {
+  right: 0.72cqw;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62cqw;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 4.15cqw 1fr;
+  align-items: baseline;
+  font-size: clamp(12px, 0.9cqw, 17.5px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+  white-space: nowrap;
+}
+
+.contact-row dt {
+  font-weight: 600;
+}
+
+.contact-row dd {
+  font-weight: 500;
+}
+
+.contact-row a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-row a:hover,
+.contact-row a:focus-visible {
+  color: var(--stitch-red);
+  outline: none;
+}
+
+.profile-right {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.75cqw;
+}
+
+.info-block--certifications {
+  margin-top: 4.5cqw;
+}
+
+.info-block--tools {
+  margin-top: 5.1cqw;
+}
+
+.info-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.95cqw;
+  margin-bottom: 1.85cqw;
+}
+
+.info-heading h2 {
+  flex-shrink: 0;
+  font-size: clamp(15px, 1.04cqw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--stitch-red);
+}
+
+.stitch-rule {
+  flex: 1;
+  height: max(1.5px, 0.095cqw);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--stitch-red) 0 0.44cqw,
+    transparent 0.44cqw 0.98cqw
+  );
+  background-repeat: repeat-x;
+  background-position: left center;
+  clip-path: inset(0 calc((1 - var(--stitch-draw, 1)) * 100%) 0 0);
+  will-change: clip-path;
+}
+
+.stitch-end {
+  flex-shrink: 0;
+  width: clamp(8px, 0.55cqw, 11px);
+  height: clamp(8px, 0.55cqw, 11px);
+  stroke: var(--stitch-red);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0;
+  transform: scale(0.45) rotate(-18deg);
+  transition: opacity 0.35s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-stitch-group].is-knotted .stitch-end {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.timeline-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25cqw;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 0.95cqw 1fr 4.4cqw;
+  align-items: center;
+  column-gap: 0.75cqw;
+  padding-right: 7.5cqw;
+  font-size: clamp(13px, 0.99cqw, 19px);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+
+.timeline-dash {
+  width: 0.85cqw;
+  height: max(1px, 0.08cqw);
+  background-color: #7c746c;
+  display: inline-block;
+}
+
+.timeline-text {
+  color: var(--ink-body);
+  font-weight: 400;
+}
+
+.timeline-date {
+  color: var(--ink-date);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tools-columns {
+  display: grid;
+  grid-template-columns: 20.4cqw 1fr;
+  column-gap: 1.0cqw;
+  align-items: start;
+  padding-left: 0.15cqw;
+}
+
+.tools-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+}
+
+.tool-item {
+  display: flex;
+  align-items: center;
+  gap: 1.42cqw;
+}
+
+.tool-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42cqw;
+  flex-shrink: 0;
+}
+
+.x-mark {
+  position: relative;
+  width: clamp(8px, 0.56cqw, 11px);
+  height: clamp(8px, 0.56cqw, 11px);
+  display: inline-block;
+}
+
+.x-mark::before,
+.x-mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: max(2px, 0.145cqw);
+  border-radius: 99px;
+  background-color: var(--x-muted);
+}
+
+.x-mark::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.x-mark::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.x-mark.is-filled::before,
+.x-mark.is-filled::after {
+  background-color: var(--stitch-red);
+}
+
+.tool-name {
+  font-size: clamp(13px, 0.98cqw, 19px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--ink-body);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Page 3: Portfolio Overview Gallery (개인3.jpg)
+   ========================================================================== */
+.gallery-section {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-page);
+}
+
+.gallery-stage {
+  width: 100%;
+  max-width: 1920px;
+  container-type: inline-size;
+  padding: 6.5cqw 6.3cqw 7.5cqw;
+}
+
+.gallery-header {
+  display: flex;
+  align-items: center;
+  gap: 1.85cqw;
+  margin-bottom: 3.15cqw;
+  padding-right: 2.35cqw;
+}
+
+.gallery-xstitch-title {
+  width: 24.5cqw;
+  min-width: 200px;
+  max-width: 440px;
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+
+.xstitch-lead-thread {
+  fill: none;
+  stroke: var(--stitch-red);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc((1 - var(--thread-draw, 0)) * 100);
+  will-change: stroke-dashoffset;
+}
+
+.xstitch-letters {
+  fill: none;
+  stroke: var(--stitch-red);
+  stroke-width: 2.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.xstitch-col {
+  opacity: 0.14;
+  transition: opacity 0.18s ease;
+}
+
+.xstitch-col.is-stitched {
+  opacity: 1;
+}
+
+.gallery-stitch-line {
+  flex: 1;
+  height: max(1.5px, 0.1cqw);
+  transform: translateY(-0.2cqw);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--stitch-red) 0 0.62cqw,
+    transparent 0.62cqw 1.48cqw
+  );
+  background-repeat: repeat-x;
+  background-position: left center;
+  clip-path: inset(0 calc((1 - var(--stitch-draw, 1)) * 100%) 0 0);
+  will-change: clip-path;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.04cqw;
+}
+
+.gallery-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 405 / 439;
+  overflow: hidden;
+  background-color: #f4f4f4;
+  text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Inner crimson stitch frame revealed on hover/focus */
+.gallery-card::after {
+  content: "";
+  position: absolute;
+  inset: clamp(8px, 0.72cqw, 13px);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.965);
+  background-image:
+    repeating-linear-gradient(90deg, var(--stitch-red) 0 6px, transparent 6px 13px),
+    repeating-linear-gradient(90deg, var(--stitch-red) 0 6px, transparent 6px 13px),
+    repeating-linear-gradient(180deg, var(--stitch-red) 0 6px, transparent 6px 13px),
+    repeating-linear-gradient(180deg, var(--stitch-red) 0 6px, transparent 6px 13px);
+  background-size:
+    100% 1.6px,
+    100% 1.6px,
+    1.6px 100%,
+    1.6px 100%;
+  background-position: top left, bottom left, top left, top right;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.72));
+  transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-card:hover,
+.gallery-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(45, 38, 32, 0.12);
+  outline: none;
+}
+
+.gallery-card:hover::after,
+.gallery-card:focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gallery-card:hover img,
+.gallery-card:focus-visible img {
+  transform: scale(1.035);
+}
+
+/* ==========================================================================
+   Pages 4–7: Full-Bleed 16:9 Individual Works (개인작품1 ~ 개인작품4)
+   ========================================================================== */
+.work-slide {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.work-slide--jinju {
+  background-color: #6b6b6b;
+}
+
+.work-slide--mugunghwa {
+  background-color: #fff6df;
+}
+
+.work-slide--trico {
+  background-color: #2c2c2c;
+}
+
+.work-slide--melos {
+  background-color: #f6efe2;
+}
+
+.work-slide-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-slide.is-visible .work-slide-media {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.work-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Page 8: Closing Outro (개인8.jpg)
+   ========================================================================== */
+.outro-title {
+  z-index: 2;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  clip-path: inset(0 80% 0 0);
+}
+
+.outro-section.is-visible .outro-linen {
+  animation: linenFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.outro-section.is-visible .outro-title {
+  animation: stitchReveal 1.45s cubic-bezier(0.37, 0.08, 0.55, 1) 0.2s both;
+}
+
+/* ==========================================================================
+   Scroll Reveal Transitions
+   ========================================================================== */
+.profile-section .profile-left,
+.profile-section .info-block,
+.gallery-section .gallery-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.74s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.74s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.profile-section.is-visible .profile-left,
+.profile-section.is-visible .info-block,
+.gallery-section.is-visible .gallery-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-section.is-visible .info-block--education {
+  transition-delay: 0.08s;
+}
+
+.profile-section.is-visible .info-block--certifications {
+  transition-delay: 0.16s;
+}
+
+.profile-section.is-visible .info-block--tools {
+  transition-delay: 0.24s;
+}
+
+.gallery-section.is-visible .gallery-card:nth-child(1) {
+  transition-delay: 0.06s;
+}
+
+.gallery-section.is-visible .gallery-card:nth-child(2) {
+  transition-delay: 0.14s;
+}
+
+.gallery-section.is-visible .gallery-card:nth-child(3) {
+  transition-delay: 0.22s;
+}
+
+.gallery-section.is-visible .gallery-card:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+/* ==========================================================================
+   Tablet & Mobile Responsive Layout
+   ========================================================================== */
+@media (max-width: 960px) {
+  /* Page 2 */
+  .profile-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    padding: 72px 32px;
+  }
+
+  .photo-pinned-wrap {
+    margin-top: 28px;
+    width: min(260px, 68vw);
+  }
+
+  .photo-star--tl {
+    width: 84px;
+    min-width: 0;
+    top: -30px;
+    left: -30px;
+  }
+
+  .photo-star--br {
+    width: 66px;
+    min-width: 0;
+    bottom: -24px;
+    right: -24px;
+  }
+
+  .photo-stitch-border {
+    inset: 11px 13px;
+    background-image:
+      repeating-linear-gradient(90deg, var(--stitch-red) 0 6px, transparent 6px 14px),
+      repeating-linear-gradient(90deg, var(--stitch-red) 0 6px, transparent 6px 14px),
+      repeating-linear-gradient(180deg, var(--stitch-red) 0 6px, transparent 6px 14px),
+      repeating-linear-gradient(180deg, var(--stitch-red) 0 6px, transparent 6px 14px);
+    background-size: 100% 1.5px, 100% 1.5px, 1.5px 100%, 1.5px 100%;
+  }
+
+  .profile-intro {
+    margin-top: 0;
+    padding-left: 0;
+    font-size: clamp(20px, 4.8vw, 28px);
+  }
+
+  .contact-tag {
+    margin-top: 32px;
+    margin-left: 0;
+    width: min(320px, 100%);
+    min-width: 0;
+    padding: 20px 30px;
+  }
+
+  .tag-seam--left {
+    left: 12px;
+  }
+
+  .tag-seam--right {
+    right: 12px;
+  }
+
+  .contact-list {
+    gap: 10px;
+  }
+
+  .contact-row {
+    grid-template-columns: 74px 1fr;
+    font-size: 15px;
+  }
+
+  .profile-right {
+    padding-top: 0;
+  }
+
+  .info-block--certifications,
+  .info-block--tools {
+    margin-top: 48px;
+  }
+
+  .info-heading {
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .info-heading h2 {
+    font-size: 17px;
+  }
+
+  .stitch-rule {
+    height: 1.5px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--stitch-red) 0 7px,
+      transparent 7px 15px
+    );
+  }
+
+  .timeline-list {
+    gap: 14px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 14px 1fr auto;
+    column-gap: 10px;
+    padding-right: 0;
+    font-size: 15px;
+  }
+
+  .timeline-dash {
+    width: 12px;
+    height: 1.5px;
+  }
+
+  .tools-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    padding-left: 0;
+  }
+
+  .tools-list {
+    gap: 16px;
+  }
+
+  .tool-item {
+    gap: 14px;
+  }
+
+  .tool-marks {
+    gap: 5px;
+  }
+
+  .tool-name {
+    font-size: 15px;
+  }
+
+  /* Page 3 */
+  .gallery-section {
+    min-height: auto;
+  }
+
+  .gallery-stage {
+    padding: 72px 28px;
+  }
+
+  .gallery-header {
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-right: 0;
+  }
+
+  .gallery-xstitch-title {
+    width: min(250px, 58vw);
+    min-width: 0;
+  }
+
+  .gallery-stitch-line {
+    height: 1.5px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--stitch-red) 0 7px,
+      transparent 7px 16px
+    );
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 12px;
+  }
+
+  .hero-stage {
+    width: 100%;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .site-header {
+    position: static;
+    top: auto;
+    right: auto;
+    width: 100%;
+    padding: 8px 4px 0;
+  }
+
+  .nav-list {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    padding-bottom: 4px;
+  }
+
+  .nav-link::after {
+    height: 1.5px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .outro-section {
+    min-height: 75dvh;
+    padding: 24px 12px;
+  }
+
+  .outro-stage {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .profile-grid {
+    padding: 56px 20px;
+  }
+
+  .tools-columns {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .gallery-stage {
+    padding: 56px 20px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* ==========================================================================
+   Scroll-Driven Fabric Seam Dividers (Section Transitions)
+   ========================================================================== */
+.fabric-seam {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #faf8f4;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(164, 148, 126, 0.05) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(164, 148, 126, 0.05) 0 1px, transparent 1px 4px);
+  padding: clamp(22px, 2.6vw, 40px) clamp(24px, 5vw, 72px);
+}
+
+.fabric-seam--minimal {
+  background-color: var(--bg-page);
+  background-image: none;
+  padding: clamp(28px, 3.2vw, 48px) clamp(24px, 6vw, 96px);
+}
+
+.fabric-seam-inner {
+  width: 100%;
+  max-width: 1680px;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 28px);
+}
+
+.fabric-seam-line {
+  flex: 1;
+  height: 1.5px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--stitch-red) 0 7px,
+    transparent 7px 15px
+  );
+  background-repeat: repeat-x;
+  background-position: left center;
+  clip-path: inset(0 calc((1 - var(--stitch-draw, 1)) * 100%) 0 0);
+  will-change: clip-path;
+}
+
+.fabric-seam-line--right {
+  clip-path: inset(0 0 0 calc((1 - var(--stitch-draw, 1)) * 100%));
+}
+
+.fabric-seam-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  background-color: #f4efe6;
+  border: 1px solid rgba(188, 174, 155, 0.6);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stitch-red);
+  box-shadow: 0 2px 8px rgba(72, 58, 42, 0.06);
+  opacity: 0.35;
+  transform: translateY(3px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fabric-seam.is-knotted .fabric-seam-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fabric-seam-x {
+  width: 9px;
+  height: 9px;
+  stroke: var(--stitch-red);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.fabric-seam-center-x {
+  width: 11px;
+  height: 11px;
+}
+
+/* ==========================================================================
+   Right-Edge Vertical Red Stitch Scroll Tracker
+   ========================================================================== */
+.stitch-tracker {
+  position: fixed;
+  right: clamp(12px, 1.45vw, 26px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.stitch-tracker-rail {
+  position: relative;
+  width: 24px;
+  height: clamp(220px, 34vh, 320px);
+  pointer-events: auto;
+}
+
+.stitch-tracker-base,
+.stitch-tracker-thread {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1.6px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.stitch-tracker-base {
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(120, 108, 94, 0.28) 0 4px,
+    transparent 4px 9px
+  );
+  transition: opacity 0.3s ease;
+}
+
+.stitch-tracker.is-on-dark .stitch-tracker-base {
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(255, 250, 244, 0.32) 0 4px,
+    transparent 4px 9px
+  );
+}
+
+.stitch-tracker-thread {
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--stitch-red) 0 5px,
+    transparent 5px 10px
+  );
+  clip-path: inset(0 0 calc((1 - var(--scroll-progress, 0)) * 100%) 0);
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.35));
+}
+
+.stitch-tracker.is-on-dark .stitch-tracker-thread {
+  background-image: repeating-linear-gradient(
+    180deg,
+    #e0332b 0 5px,
+    transparent 5px 10px
+  );
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.45));
+}
+
+.stitch-tracker-needle {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--scroll-progress, 0) * 100%);
+  transform: translate(-50%, -3px);
+  color: var(--stitch-red);
+  pointer-events: none;
+  line-height: 0;
+  filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.65));
+  transition: color 0.25s ease;
+}
+
+.stitch-tracker.is-on-dark .stitch-tracker-needle {
+  color: #f24a42;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55));
+}
+
+.stitch-tracker-stops {
+  position: absolute;
+  inset: 0;
+}
+
+.tracker-stop {
+  position: absolute;
+  left: 50%;
+  top: var(--stop-pos, 0%);
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tracker-knot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(120, 108, 94, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.stitch-tracker.is-on-dark .tracker-knot {
+  background-color: rgba(255, 250, 244, 0.55);
+  border-color: rgba(34, 34, 34, 0.85);
+}
+
+.tracker-stop.is-passed .tracker-knot {
+  background-color: var(--stitch-red);
+}
+
+.stitch-tracker.is-on-dark .tracker-stop.is-passed .tracker-knot {
+  background-color: #e0332b;
+}
+
+.tracker-stop.is-active .tracker-knot {
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  background: transparent;
+  border-color: transparent;
+}
+
+.tracker-stop.is-active .tracker-knot::before,
+.tracker-stop.is-active .tracker-knot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 1.9px;
+  border-radius: 99px;
+  background-color: var(--stitch-red);
+}
+
+.stitch-tracker.is-on-dark .tracker-stop.is-active .tracker-knot::before,
+.stitch-tracker.is-on-dark .tracker-stop.is-active .tracker-knot::after {
+  background-color: #f24a42;
+}
+
+.tracker-stop.is-active .tracker-knot::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.tracker-stop.is-active .tracker-knot::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.tracker-stop:hover .tracker-knot,
+.tracker-stop:focus-visible .tracker-knot {
+  transform: scale(1.3);
+}
+
+.tracker-stop:focus-visible {
+  outline: none;
+}
+
+.tracker-label {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+  padding: 3px 9px;
+  border-radius: 2px;
+  background-color: #f4efe6;
+  border: 1px solid rgba(188, 174, 155, 0.65);
+  color: var(--ink-strong);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 4px 14px rgba(24, 20, 16, 0.14);
+  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tracker-stop:hover .tracker-label,
+.tracker-stop:focus-visible .tracker-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 768px) {
+  .stitch-tracker {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .layer-linen,
+  .layer-title,
+  .outro-linen,
+  .outro-title {
+    animation: none;
+    opacity: 1;
+    clip-path: none;
+  }
+
+  .stitch-rule,
+  .gallery-stitch-line,
+  .fabric-seam-line,
+  .fabric-seam-line--right {
+    clip-path: none;
+  }
+
+  .xstitch-lead-thread {
+    stroke-dashoffset: 0;
+  }
+
+  .xstitch-col {
+    opacity: 1;
+    transition: none;
+  }
+
+  .star-stitch-under,
+  .star-stitch-over,
+  .stitch-end,
+  .fabric-seam-badge {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .nav-link,
+  .nav-link::after,
+  .profile-section .profile-left,
+  .profile-section .info-block,
+  .gallery-section .gallery-card,
+  .gallery-card::after,
+  .work-slide-media {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
