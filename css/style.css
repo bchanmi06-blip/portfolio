@@ -1132,93 +1132,6 @@ body {
 }
 
 /* ==========================================================================
-   Scroll-Driven Fabric Seam Dividers (Section Transitions)
-   ========================================================================== */
-.fabric-seam {
-  position: relative;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #faf8f4;
-  background-image:
-    repeating-linear-gradient(0deg, rgba(164, 148, 126, 0.05) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(90deg, rgba(164, 148, 126, 0.05) 0 1px, transparent 1px 4px);
-  padding: clamp(22px, 2.6vw, 40px) clamp(24px, 5vw, 72px);
-}
-
-.fabric-seam--minimal {
-  background-color: var(--bg-page);
-  background-image: none;
-  padding: clamp(28px, 3.2vw, 48px) clamp(24px, 6vw, 96px);
-}
-
-.fabric-seam-inner {
-  width: 100%;
-  max-width: 1680px;
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 1.8vw, 28px);
-}
-
-.fabric-seam-line {
-  flex: 1;
-  height: 1.5px;
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--stitch-red) 0 7px,
-    transparent 7px 15px
-  );
-  background-repeat: repeat-x;
-  background-position: left center;
-  clip-path: inset(0 calc((1 - var(--stitch-draw, 1)) * 100%) 0 0);
-  will-change: clip-path;
-}
-
-.fabric-seam-line--right {
-  clip-path: inset(0 0 0 calc((1 - var(--stitch-draw, 1)) * 100%));
-}
-
-.fabric-seam-badge {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 16px;
-  background-color: #f4efe6;
-  border: 1px solid rgba(188, 174, 155, 0.6);
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--stitch-red);
-  box-shadow: 0 2px 8px rgba(72, 58, 42, 0.06);
-  opacity: 0.35;
-  transform: translateY(3px);
-  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.fabric-seam.is-knotted .fabric-seam-badge {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.fabric-seam-x {
-  width: 9px;
-  height: 9px;
-  stroke: var(--stitch-red);
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  fill: none;
-}
-
-.fabric-seam-center-x {
-  width: 11px;
-  height: 11px;
-}
-
-/* ==========================================================================
    Right-Edge Vertical Red Stitch Scroll Tracker
    ========================================================================== */
 .stitch-tracker {
@@ -1439,9 +1352,7 @@ body {
   }
 
   .stitch-rule,
-  .gallery-stitch-line,
-  .fabric-seam-line,
-  .fabric-seam-line--right {
+  .gallery-stitch-line {
     clip-path: none;
   }
 
@@ -1456,8 +1367,7 @@ body {
 
   .star-stitch-under,
   .star-stitch-over,
-  .stitch-end,
-  .fabric-seam-badge {
+  .stitch-end {
     opacity: 1;
     transform: none;
     transition: none;
