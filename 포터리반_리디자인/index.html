@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POTTERY BARN KOREA | 살아갈수록 깊어지는 공간을 디자인합니다</title>
+  <meta name="description" content="시간이 흘러도 변치 않는 아메리칸 클래식 홈퍼니싱, 포터리반 코리아 공식 온라인 스토어" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23382F25'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F7F5EF' font-family='Georgia,serif' font-size='28' letter-spacing='2'%3EPB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts: Cormorant Garamond + Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       00. HEADER — Top Clearance Promo Bar + Scroll-Responsive GNB
+  ========================================================== -->
+  <div class="header-wrap" id="headerWrap">
+    <!-- Top Clearance Promo Bar -->
+    <div class="promo-bar" id="promoBar">
+      <div class="container promo-bar__inner">
+        <div class="promo-bar__left">
+          <span class="promo-bar__badge">CLEARANCE</span>
+          <span class="promo-bar__en font-serif">UP TO 70% OFF SEASON ARCHIVE</span>
+          <span class="promo-bar__ko">포터리반 시즌오프 가구 · 침구 · 테이블웨어 한정 수량 클리어런스</span>
+        </div>
+        <a href="#new-arrivals" class="promo-bar__cta">
+          <span>SHOP CLEARANCE</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="site-header" id="siteHeader">
+      <div class="container site-header__inner">
+        <a href="#main-visual" class="site-logo font-serif" aria-label="Pottery Barn Home">
+          POTTERY BARN
+        </a>
+
+        <nav class="site-nav" aria-label="메인 카테고리">
+          <a href="#shop-by-category" class="site-nav__link">가구</a>
+          <a href="#bedding-collection" class="site-nav__link">침구</a>
+          <a href="#shop-the-look" class="site-nav__link">데코·조명</a>
+          <a href="#new-arrivals" class="site-nav__link">테이블웨어</a>
+          <a href="#shop-by-category" class="site-nav__link">쿠션</a>
+          <a href="#shop-by-category" class="site-nav__link">러그</a>
+          <a href="#christmas-shop" class="site-nav__link site-nav__link--holiday">크리스마스</a>
+        </nav>
+
+        <div class="site-utils">
+          <button type="button" class="site-util-search" id="openSearchBtn" aria-label="상품 검색">
+            <span>SEARCH</span>
+          </button>
+          <button type="button" class="site-util-btn" id="openWishlistBtn" aria-label="위시리스트">
+            WISHLIST <span class="util-count" id="wishlistCount"></span>
+          </button>
+          <button type="button" class="site-util-btn" id="openCartBtn" aria-label="장바구니">
+            CART (<span id="cartCount">2</span>)
+          </button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav">
+      <a href="#shop-by-category">가구</a>
+      <a href="#bedding-collection">침구</a>
+      <a href="#shop-the-look">데코·조명</a>
+      <a href="#new-arrivals">테이블웨어</a>
+      <a href="#shop-by-category">쿠션</a>
+      <a href="#shop-by-category">러그</a>
+      <a href="#christmas-shop" class="is-holiday">크리스마스</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- =========================================================
+         01. MAIN VISUAL — Cinematic Ken Burns & Crossfade Hero
+    ========================================================== -->
+    <section class="hero" id="main-visual" aria-label="메인 비주얼">
+      <div class="hero__slides" id="heroSlides">
+        <div class="hero__slide is-active" data-slide="0" data-direction="zoom-out">
+          <img src="./assets/hero-1.jpg" alt="따뜻한 벽난로 앞 포터리반 코냑 가죽 암체어" class="hero__img" />
+          <div class="hero__scrim"></div>
+        </div>
+        <div class="hero__slide" data-slide="1" data-direction="zoom-in">
+          <img src="./assets/hero-2.jpg" alt="아메리칸 클래식 거실 소파와 원목 테이블 스타일링" class="hero__img" />
+          <div class="hero__scrim"></div>
+        </div>
+        <div class="hero__slide" data-slide="2" data-direction="zoom-out">
+          <img src="./assets/hero-3.jpg" alt="벨기에 린넨과 월넛 원목으로 완성한 포터리반 마스터 침실" class="hero__img" />
+          <div class="hero__scrim"></div>
+        </div>
+      </div>
+
+      <!-- Minimal Bottom-Left Editorial Controls (01 — 03 < >) -->
+      <div class="container hero__controls-wrap">
+        <div class="hero__controls">
+          <span class="hero__num" id="heroCurrent">01</span>
+          <div class="hero__progress" aria-hidden="true">
+            <div class="hero__progress-bar" id="heroProgressBar"></div>
+          </div>
+          <span class="hero__total">03</span>
+          <div class="hero__arrows">
+            <button type="button" class="hero__arrow" id="heroPrev" aria-label="이전 슬라이드">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10.5 3L5.5 8L10.5 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="hero__arrow" id="heroNext" aria-label="다음 슬라이드">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M5.5 3L10.5 8L5.5 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02. SHOP BY CATEGORY — Horizontal Slide & Hover Reveal
+    ========================================================== -->
+    <section class="category-section" id="shop-by-category" aria-labelledby="categoryTitle">
+      <div class="category-section__layout">
+        <!-- Left Fixed Editorial Intro -->
+        <div class="category-intro" data-reveal>
+          <div class="category-intro__top">
+            <p class="eyebrow font-serif">SHOP BY CATEGORY</p>
+            <h2 class="category-intro__title" id="categoryTitle">
+              <span class="font-serif category-intro__brand">POTTERY BARN</span> 의<br />
+              무드를 담은 제품을 만나보세요
+            </h2>
+          </div>
+
+          <div class="category-intro__bottom">
+            <a href="#new-arrivals" class="link-underline font-serif">VIEW ALL PRODUCT</a>
+          </div>
+        </div>
+
+        <!-- Right Horizontal Scrollable Cards -->
+        <div class="category-slider-wrap">
+          <div class="category-track" id="categoryTrack" tabindex="0" aria-label="카테고리 목록">
+            <a href="#new-arrivals" class="category-card category-card--light">
+              <div class="category-card__media">
+                <img src="./assets/cat-furniture.jpg" alt="가구 Furniture" />
+              </div>
+              <div class="category-card__overlay"></div>
+              <div class="category-card__head">
+                <span class="category-card__ko">가구</span>
+                <span class="category-card__en font-serif">Furniture</span>
+              </div>
+              <span class="category-card__foot">EXPLORE <span class="arrow">→</span></span>
+            </a>
+
+            <a href="#bedding-collection" class="category-card">
+              <div class="category-card__media">
+                <img src="./assets/cat-bedding.jpg" alt="침구 Bedding" />
+              </div>
+              <div class="category-card__overlay"></div>
+              <div class="category-card__head">
+                <span class="category-card__ko">침구</span>
+                <span class="category-card__en font-serif">Bedding</span>
+              </div>
+              <span class="category-card__foot">EXPLORE <span class="arrow">→</span></span>
+            </a>
+
+            <a href="#shop-the-look" class="category-card">
+              <div class="category-card__media">
+                <img src="./assets/cat-decor.jpg" alt="데코/수납 Decor &amp; Storage" />
+              </div>
+              <div class="category-card__overlay"></div>
+              <div class="category-card__head">
+                <span class="category-card__ko">데코/수납</span>
+                <span class="category-card__en font-serif">Decor &amp; Storage</span>
+              </div>
+              <span class="category-card__foot">EXPLORE <span class="arrow">→</span></span>
+            </a>
+
+            <a href="#new-arrivals" class="category-card">
+              <div class="category-card__media">
+                <img src="./assets/cat-tableware.jpg" alt="테이블웨어 Tableware" />
+              </div>
+              <div class="category-card__overlay"></div>
+              <div class="category-card__head">
+                <span class="category-card__ko">테이블웨어</span>
+                <span class="category-card__en font-serif">Tableware</span>
+              </div>
+              <span class="category-card__foot">EXPLORE <span class="arrow">→</span></span>
+            </a>
+
+            <a href="#shop-the-look" class="category-card">
+              <div class="category-card__media">
+                <img src="./assets/cat-lighting.jpg" alt="조명 Lighting" />
+              </div>
+              <div class="category-card__overlay"></div>
+              <div class="category-card__head">
+                <span class="category-card__ko">조명</span>
+                <span class="category-card__en font-serif">Lighting</span>
+              </div>
+              <span class="category-card__foot">EXPLORE <span class="arrow">→</span></span>
+            </a>
+
+            <a href="#shop-the-look" class="category-card">
+              <div class="category-card__media">
+                <img src="./assets/cat-rugs.jpg" alt="러그 &amp; 쿠션 Rugs &amp; Pillows" />
+              </div>
+              <div class="category-card__overlay"></div>
+              <div class="category-card__head">
+                <span class="category-card__ko">러그 &amp; 쿠션</span>
+                <span class="category-card__en font-serif">Rugs &amp; Pillows</span>
+              </div>
+              <span class="category-card__foot">EXPLORE <span class="arrow">→</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03. NEW ARRIVALS & BEST SELLERS — Exact 4.jpg Layout in Code
+    ========================================================== -->
+    <section class="products-section" id="new-arrivals" aria-label="신상품 및 베스트셀러">
+      <div class="products-container">
+        <div class="products-header" data-reveal>
+          <div class="products-tabs" role="tablist" aria-label="상품 탭" id="productsTablist">
+            <button type="button" class="products-tab font-serif is-active" role="tab" aria-selected="true" data-tab="new">
+              NEW ARRIVALS
+            </button>
+            <button type="button" class="products-tab font-serif" role="tab" aria-selected="false" data-tab="best">
+              BEST SELLERS
+            </button>
+            <span class="products-tab__underline" id="productsTabUnderline" aria-hidden="true"></span>
+          </div>
+
+          <a href="#shop-the-look" class="view-more-link">
+            <span>VIEW MORE</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="products-stage" id="productsStage">
+          <div class="products-grid is-visible" id="productsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04. THE CHRISTMAS SHOP — Depth Parallax Banner
+    ========================================================== -->
+    <section class="christmas-section" id="christmas-shop" aria-labelledby="christmasTitle">
+      <div class="christmas-parallax" id="christmasParallax">
+        <img src="./assets/christmas-bg.jpg" alt="따뜻한 벽난로와 홀리데이 오너먼트로 꾸며진 포터리반 크리스마스 거실" class="christmas-parallax__img" />
+      </div>
+      <div class="christmas-scrim"></div>
+
+      <div class="christmas-content" data-reveal>
+        <p class="christmas-content__eyebrow">SEASONAL EDITION · HOLIDAY AT HOME</p>
+        <h2 class="christmas-content__title font-serif" id="christmasTitle">THE CHRISTMAS SHOP</h2>
+        <p class="christmas-content__desc">
+          오너먼트와 리스부터 홀리데이 테이블웨어, 벨벳 침구까지 설레는 겨울의 식탁과 거실을 준비하세요
+        </p>
+        <a href="#new-arrivals" class="christmas-btn">
+          <span>EXPLORE CHRISTMAS</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05. SHOP THE LOOK — Room Switching + Mouse Pan + Product Pins
+    ========================================================== -->
+    <section class="look-section" id="shop-the-look" aria-labelledby="lookTitle">
+      <div class="container">
+        <div class="look-header" data-reveal>
+          <p class="eyebrow font-serif">SHOP THE LOOK</p>
+          <h2 class="look-header__title" id="lookTitle">공간에서 발견하는 포터리반의 취향</h2>
+          <p class="look-header__sub">
+            + 버튼을 클릭하면 공간에 배치된 가구의 상세 정보를 확인하고, 마음에 드는 제품을 바로 살펴볼 수 있습니다
+          </p>
+        </div>
+
+        <div class="look-accordion" id="lookAccordion" aria-label="공간별 스타일링 아코디언">
+          <!-- 3 Expandable / Collapsible Space Panels rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         06. DESIGN CREW & B2B — Split Hover Interaction
+    ========================================================== -->
+    <section class="services-section" id="services" aria-label="디자인 크루 및 B2B 서비스">
+      <div class="services-split">
+        <article class="service-card" data-modal-trigger="design-crew">
+          <div class="service-card__media">
+            <img src="./assets/service-designcrew.jpg" alt="포터리반 디자인 크루 무료 인테리어 자문 서비스" />
+          </div>
+          <div class="service-card__overlay"></div>
+          <div class="service-card__content">
+            <span class="service-card__en font-serif">Design Crew</span>
+            <h3 class="service-card__title">무료 인테리어 자문 서비스</h3>
+            <p class="service-card__desc">
+              거실 소파 배치부터 침실 패브릭 스타일링, 홀리데이 테이블 세팅까지. 포터리반<br />
+              전문 디자인 크루가 고객님의 공간과 취향에 맞춘 1:1 홈 스타일링을 무료로 제안해 드립니다
+            </p>
+            <button type="button" class="service-card__cta">
+              <span>디자인 크루 상담 안내 보기</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="service-card" data-modal-trigger="b2b">
+          <div class="service-card__media">
+            <img src="./assets/service-b2b.jpg" alt="포터리반 B2B 기업회원 혜택 안내" />
+          </div>
+          <div class="service-card__overlay"></div>
+          <div class="service-card__content">
+            <span class="service-card__en font-serif">Business to Business</span>
+            <h3 class="service-card__title">B2B기업회원 혜택안내</h3>
+            <p class="service-card__desc">
+              호텔, 카페, 오피스 등 다양한 비즈니스 공간을 위한 포터리반만의 특별한 혜택을 만나보세요<br />
+              기업회원 전용 할인과 맞춤형 디자인 컨설팅으로 비즈니스 공간의 완성도를 높여드립니다
+            </p>
+            <button type="button" class="service-card__cta">
+              <span>B2B서비스 자세히 보러 가기</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         07. BEDDING COLLECTION — Style Comparison Hover Interaction
+    ========================================================== -->
+    <section class="bedding-section" id="bedding-collection" aria-label="시그니처 침실 컬렉션">
+      <div class="bedding-split" id="beddingSplit">
+        <a href="#new-arrivals" class="bedding-panel" data-collection="scarlett">
+          <div class="bedding-panel__media">
+            <img src="./assets/collection-scarlett.jpg" alt="스칼렛 컬렉션 침실 스타일링" />
+          </div>
+          <div class="bedding-panel__overlay"></div>
+          <div class="bedding-panel__content">
+            <span class="bedding-panel__en font-serif">Signature Collections</span>
+            <h3 class="bedding-panel__title">스칼렛 컬렉션</h3>
+            <p class="bedding-panel__desc">유려한 카브리올 곡선과 프렌치 헤리티지 디테일이 돋보이는 침실 컬렉션</p>
+            <span class="bedding-panel__cta">
+              <span>EXPLORE SCARLET</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+
+        <a href="#new-arrivals" class="bedding-panel" data-collection="summerville">
+          <div class="bedding-panel__media">
+            <img src="./assets/collection-summerville.jpg" alt="써머빌 컬렉션 클래식 리빙 및 베드룸" />
+          </div>
+          <div class="bedding-panel__overlay"></div>
+          <div class="bedding-panel__content">
+            <span class="bedding-panel__en font-serif">Signature Collections</span>
+            <h3 class="bedding-panel__title">써머빌 컬렉션</h3>
+            <p class="bedding-panel__desc">깊이 있는 토스카나 브라운 우드 피니시로 완성하는 클래식 리빙 &amp; 베드룸</p>
+            <span class="bedding-panel__cta">
+              <span>EXPLORE SUMMERVILLE</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         08. OUR ESSENCE — Sequential Brand Typography Storytelling
+    ========================================================== -->
+    <section class="essence-section" id="our-essence" aria-labelledby="essenceWordmark">
+      <div class="essence-inner">
+        <p class="essence-step essence-step--1 font-serif">OUR ESSENCE</p>
+        <p class="essence-step essence-step--2">살아갈수록 깊어지는 공간을 디자인합니다</p>
+        <h2 class="essence-step essence-step--3 essence-wordmark font-serif" id="essenceWordmark">
+          <span>P</span><span>O</span><span>T</span><span>T</span><span>E</span><span>R</span><span>Y</span>
+          <span class="word-gap" aria-hidden="true"></span>
+          <span>B</span><span>A</span><span>R</span><span>N</span>
+        </h2>
+        <div class="essence-copy">
+          <p class="essence-step essence-step--4">포터리반에게 집이란 단순한 머무름을 넘어 삶의 순간들이 쌓이는 가장 사적인 무대입니다</p>
+          <p class="essence-step essence-step--5">결이 살아있는 원목과 부드러운 천연 패브릭, 시대를 타지 않는 따뜻한 아메리칸 클래식 미학을 결합해</p>
+          <p class="essence-step essence-step--6">잠깐의 유행을 넘어 계절과 세대를 지나도 변함없이 사랑받는 공간을 완성합니다</p>
+        </div>
+        <div class="essence-step essence-step--7">
+          <button type="button" class="essence-oval-btn" data-modal-trigger="brand-story">
+            브랜드 스토리 더보기
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       09. FOOTER — Minimal Hover Links & Family Brands
+  ========================================================== -->
+  <footer class="site-footer" id="footer">
+    <div class="site-footer__top">
+      <div class="container site-footer__brands-bar">
+        <span class="site-footer__family-label">WILLIAMS-SONOMA, INC. KOREA FAMILY BRANDS</span>
+        <div class="site-footer__family-links">
+          <a href="#footer" class="family-brand-pill font-serif">WILLIAMS SONOMA</a>
+          <a href="#main-visual" class="family-brand-pill family-brand-pill--active font-serif">POTTERY BARN</a>
+          <a href="#footer" class="family-brand-pill font-serif">POTTERY BARN KIDS</a>
+          <a href="#footer" class="family-brand-pill font-serif">WEST ELM</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container site-footer__main">
+      <div class="site-footer__brand-col">
+        <a href="#main-visual" class="site-footer__logo font-serif">POTTERY BARN</a>
+        <p class="site-footer__tagline">
+          Pottery Barn Korea Official Online Store<br />
+          시간이 흘러도 변치 않는 아메리칸 클래식 홈퍼니싱과 따뜻한 공간의 영감을 제안합니다
+        </p>
+      </div>
+
+      <div class="site-footer__cols">
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">CATEGORIES</h3>
+          <ul class="site-footer__list">
+            <li><a href="#shop-by-category" class="footer-link">가구 (Furniture)</a></li>
+            <li><a href="#bedding-collection" class="footer-link">침구 (Bedding)</a></li>
+            <li><a href="#shop-the-look" class="footer-link">데코 · 조명 (Decor &amp; Lighting)</a></li>
+            <li><a href="#new-arrivals" class="footer-link">테이블웨어 (Tabletop)</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">COLLECTIONS</h3>
+          <ul class="site-footer__list">
+            <li><a href="#new-arrivals" class="footer-link">New Winter Collection</a></li>
+            <li><a href="#bedding-collection" class="footer-link">Scarlett Collection</a></li>
+            <li><a href="#bedding-collection" class="footer-link">Summerville Collection</a></li>
+            <li><a href="#christmas-shop" class="footer-link">The Christmas Shop</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">SERVICES</h3>
+          <ul class="site-footer__list">
+            <li><a href="#services" class="footer-link">Design Crew 무료 홈스타일링</a></li>
+            <li><a href="#services" class="footer-link">오프라인 매장 안내</a></li>
+            <li><a href="#new-arrivals" class="footer-link">Clearance (~70%)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE OVERLAYS (Search, Cart, Info Modal)
+  ========================================================== -->
+  <!-- Search Overlay -->
+  <div class="overlay-backdrop" id="searchOverlay" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="상품 검색">
+      <div class="container search-panel__inner">
+        <div class="search-panel__bar">
+          <input type="text" id="searchInput" class="search-panel__input" placeholder="소파, 스칼렛 침대, 크리스마스 퀼트 등 검색어를 입력하세요..." autocomplete="off" />
+          <button type="button" class="overlay-close-btn" data-close-overlay="searchOverlay" aria-label="검색 닫기">✕</button>
+        </div>
+        <div class="search-panel__suggestions">
+          <span class="search-panel__label">RECOMMENDED</span>
+          <div class="search-tags" id="searchTags">
+            <button type="button" class="search-tag">PB 컴포트 소파</button>
+            <button type="button" class="search-tag">애쉬포드 암체어</button>
+            <button type="button" class="search-tag">써머빌 테이블</button>
+            <button type="button" class="search-tag">스칼렛 컬렉션</button>
+            <button type="button" class="search-tag">크리스마스 퀼트</button>
+          </div>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Slide Drawer -->
+  <div class="overlay-backdrop" id="cartDrawer" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-label="장바구니">
+      <div class="cart-panel__head">
+        <h3 class="font-serif">SHOPPING BAG</h3>
+        <button type="button" class="overlay-close-btn" data-close-overlay="cartDrawer" aria-label="장바구니 닫기">✕</button>
+      </div>
+      <div class="cart-panel__items" id="cartItemsList"></div>
+      <div class="cart-panel__foot">
+        <div class="cart-panel__total">
+          <span>예상 결제 금액</span>
+          <strong id="cartTotalPrice">0원</strong>
+        </div>
+        <button type="button" class="btn-primary-dark btn-full" id="cartCheckoutBtn">주문하기</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Info Modal (Design Crew / B2B / Brand Story) -->
+  <div class="overlay-backdrop" id="infoModal" aria-hidden="true">
+    <div class="info-dialog" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <button type="button" class="overlay-close-btn info-close" data-close-overlay="infoModal" aria-label="닫기">✕</button>
+      <p class="eyebrow font-serif" id="infoModalEyebrow"></p>
+      <h3 class="info-dialog__title" id="infoModalTitle"></h3>
+      <p class="info-dialog__body" id="infoModalBody"></p>
+      <div class="info-dialog__points" id="infoModalPoints"></div>
+      <button type="button" class="btn-primary-dark" data-close-overlay="infoModal">확인</button>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
