@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALO — GEAR LAB CATALOG (v1)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Impact,sans-serif' font-size='34' fill='%23d4ff00'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --neon: #d4ff00;
+      --black: #0c0c0c;
+      --ink: #111111;
+      --muted: #6e6e6e;
+      --line: #d9d9d9;
+      --line-light: #ebebeb;
+      --white: #ffffff;
+      --font-display: 'Anton', 'Oswald', Impact, sans-serif;
+      --font-cond: 'Oswald', 'Noto Sans KR', sans-serif;
+      --font-kr: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container: 1560px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-kr);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      word-break: keep-all;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; max-width: 100%; user-select: none; -webkit-user-drag: none; }
+
+    /* ============================================================
+       1. TOP NEON BAR (1.jpg) & BLACK GEAR LAB GNB (2.jpg)
+       ============================================================ */
+    .top-return-bar {
+      width: 100%;
+      background: var(--neon);
+      height: 54px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #0c0c0c;
+    }
+
+    .top-return-inner {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 64px);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-back-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0d0d0d;
+      color: var(--neon);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 9px 18px;
+      border-radius: 3px;
+      letter-spacing: -0.01em;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-back-main:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-mobile-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      color: #0d0d0d;
+      border: 1px solid rgba(13, 13, 13, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 3px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-mobile-preview:hover {
+      background: #0d0d0d;
+      color: var(--neon);
+      border-color: #0d0d0d;
+    }
+
+    .site-gnb {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      width: 100%;
+      background: #0c0c0c;
+      color: var(--white);
+      height: 62px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gnb-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .gnb-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gnb-logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      color: #0c0c0c;
+      font-family: var(--font-display);
+      font-size: 15px;
+      letter-spacing: 0.05em;
+      padding: 5px 10px 4px;
+      line-height: 1;
+    }
+
+    .gnb-lab-text {
+      font-family: var(--font-display);
+      font-size: 21px;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .gnb-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 26px);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .gnb-home-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--white);
+      color: #0c0c0c;
+      padding: 8px 16px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .gnb-home-pill:hover {
+      background: var(--neon);
+    }
+
+    .gnb-link {
+      color: rgba(255, 255, 255, 0.8);
+      padding: 4px 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .gnb-link:hover { color: var(--neon); }
+
+    .gnb-link.is-active {
+      color: var(--white);
+    }
+
+    .gnb-link.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 2px;
+      background: var(--white);
+    }
+
+    /* ============================================================
+       2. CATALOG HERO TITLE (3.jpg)
+       ============================================================ */
+    .catalog-hero {
+      padding: clamp(34px, 4vw, 60px) 24px clamp(32px, 3.8vw, 56px);
+      text-align: center;
+      background: var(--white);
+    }
+
+    .catalog-title {
+      font-family: var(--font-display);
+      font-size: clamp(72px, 11.5vw, 176px);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      color: #080808;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       3. CATALOG BODY: STICKY FILTER SIDEBAR + 3-COL GRID (3.jpg)
+       ============================================================ */
+    .catalog-main {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 72px) clamp(88px, 10vw, 148px);
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: clamp(32px, 4.5vw, 72px);
+      align-items: start;
+    }
+
+    /* Filter Sidebar */
+    .filter-sidebar {
+      position: sticky;
+      top: 86px;
+      border: 1px solid #b5b5b5;
+      background: var(--white);
+      padding: 22px 22px 26px;
+    }
+
+    .filter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #222;
+      margin-bottom: 22px;
+    }
+
+    .filter-top-label {
+      font-family: var(--font-cond);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #6b6b6b;
+    }
+
+    .btn-filter-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #222;
+      border-bottom: 1px solid #222;
+      padding-bottom: 1px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-filter-reset:hover { opacity: 0.6; }
+
+    .filter-group {
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .filter-group:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .filter-group-title {
+      font-family: var(--font-cond);
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #0b0b0b;
+      margin-bottom: 13px;
+      line-height: 1.1;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 7px;
+    }
+
+    .chip-btn {
+      padding: 6px 12px;
+      border: 1px solid #cfcfcf;
+      border-radius: 3px;
+      background: var(--white);
+      color: #161616;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: #111;
+    }
+
+    .chip-btn.is-active {
+      background: #0d0d0d;
+      color: var(--white);
+      border-color: #0d0d0d;
+    }
+
+    .sort-select {
+      width: 100%;
+      max-width: 210px;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #444;
+      border-radius: 3px;
+      background: var(--white);
+      color: #111;
+      font-family: var(--font-kr);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Mobile Filter Trigger (hidden on desktop) */
+    .mobile-filter-bar {
+      display: none;
+    }
+
+    /* Right Product Grid Area */
+    .catalog-grid-wrap {
+      min-width: 0;
+    }
+
+    .catalog-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-light);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .catalog-count strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .active-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .active-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f3f3f3;
+      color: #111;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .active-tag-pill button {
+      font-size: 13px;
+      line-height: 1;
+      color: #666;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(56px, 6vw, 92px) clamp(24px, 3vw, 48px);
+    }
+
+    .product-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.32s var(--ease-out);
+      animation: cardFadeIn 0.42s var(--ease-out) both;
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .product-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(270px, 24vw, 370px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px 12px 18px;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .product-stage img {
+      max-height: 100%;
+      max-width: 88%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .product-card:hover .product-stage img {
+      transform: translateY(-8px) scale(1.035);
+    }
+
+    .card-top-badges {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .sku-pill {
+      font-family: var(--font-cond);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #888;
+      background: rgba(255, 255, 255, 0.86);
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .sku-pill.is-flagship {
+      background: var(--neon);
+      color: #0b0b0b;
+    }
+
+    .btn-card-compare {
+      pointer-events: auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 3px;
+      border: 1px solid #d4d4d4;
+      background: rgba(255, 255, 255, 0.94);
+      color: #222;
+      opacity: 0;
+      transform: translateY(-3px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .product-card:hover .btn-card-compare,
+    .btn-card-compare.is-added {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-card-compare.is-added {
+      background: #0d0d0d;
+      color: var(--neon);
+      border-color: #0d0d0d;
+    }
+
+    .product-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .product-name {
+      font-family: var(--font-kr);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0d0d0d;
+      line-height: 1.3;
+    }
+
+    .product-sub {
+      font-family: var(--font-cond);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #7a7a7a;
+    }
+
+    .product-price {
+      margin-top: 4px;
+      font-family: var(--font-cond);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #0c0c0c;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 96px 24px;
+      border: 1px dashed #d4d4d4;
+      border-radius: 4px;
+    }
+
+    .empty-state p {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    .btn-empty-reset {
+      padding: 10px 22px;
+      background: #0c0c0c;
+      color: var(--neon);
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: 3px;
+    }
+
+    /* ============================================================
+       4. WHITE EDITORIAL CLOSING & FOOTER (4.jpg)
+       ============================================================ */
+    .closing-section {
+      background: var(--white);
+      border-top: 1px solid var(--line-light);
+      padding: clamp(72px, 8vw, 120px) 0 clamp(44px, 5vw, 68px);
+    }
+
+    .footer-container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 72px);
+    }
+
+    .closing-top {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .closing-eyebrow {
+      font-family: var(--font-cond);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #222;
+      margin-bottom: 10px;
+    }
+
+    .closing-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6.4vw, 96px);
+      line-height: 0.92;
+      letter-spacing: -0.015em;
+      color: #080808;
+    }
+
+    .closing-cta-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: clamp(20px, 3vw, 40px);
+    }
+
+    .btn-earlybird-outline {
+      min-width: 260px;
+      height: 48px;
+      padding: 0 22px;
+      border: 1px solid #1a1a1a;
+      background: var(--white);
+      color: #111;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+
+    .btn-earlybird-outline:hover {
+      background: #0c0c0c;
+      color: var(--neon);
+    }
+
+    .site-footer {
+      background: var(--white);
+      border-top: 1px solid #bdbdbd;
+      padding-top: clamp(44px, 5vw, 68px);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      padding-bottom: clamp(44px, 5vw, 72px);
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-cond);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #111;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.5px;
+      color: #555;
+    }
+
+    .footer-col ul a:hover { color: #000; text-decoration: underline; }
+
+    .footer-brand-note {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #111;
+      margin-bottom: 12px;
+    }
+
+    .footer-disclaimer {
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: #777;
+    }
+
+    .mega-halo-wrap {
+      width: 100%;
+      overflow: hidden;
+      padding: 0 clamp(14px, 2vw, 36px) clamp(24px, 3vw, 48px);
+      line-height: 0.84;
+      user-select: none;
+    }
+
+    .mega-halo-word {
+      display: flex;
+      justify-content: center;
+      gap: 0.03em;
+      font-family: var(--font-display);
+      font-size: clamp(130px, 40vw, 700px);
+      letter-spacing: -0.015em;
+      color: #050505;
+      transform: scaleX(1.12);
+      transform-origin: center;
+    }
+
+    /* ============================================================
+       5. FLOATING COMPARE DOCK & MODALS
+       ============================================================ */
+    .compare-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(140%);
+      z-index: 950;
+      background: #0e0e0e;
+      color: var(--white);
+      border: 1px solid rgba(212, 255, 0, 0.55);
+      border-radius: 6px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s var(--ease-out);
+      max-width: calc(100vw - 24px);
+    }
+
+    .compare-dock.is-visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .compare-dock-items {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dock-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dock-chip button {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .btn-open-compare {
+      background: var(--neon);
+      color: #0b0b0b;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 6px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f2f2f2;
+      color: #111;
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .modal-close-btn:hover { background: #111; color: var(--neon); }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      min-height: 440px;
+    }
+
+    .detail-media {
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 28px;
+      border-right: 1px solid var(--line-light);
+    }
+
+    .detail-media img {
+      max-height: 360px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .detail-body {
+      padding: 32px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .detail-sku {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-cond);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .detail-flagship {
+      background: var(--neon);
+      color: #0c0c0c;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-size: 11px;
+    }
+
+    .detail-title {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .detail-en {
+      font-family: var(--font-cond);
+      font-size: 13.5px;
+      color: #666;
+      margin-bottom: 14px;
+    }
+
+    .detail-price {
+      font-family: var(--font-cond);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .detail-spec-list {
+      border-top: 1px solid var(--line-light);
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      font-size: 12.5px;
+    }
+
+    .spec-box span {
+      display: block;
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 2px;
+    }
+
+    .spec-box strong {
+      font-weight: 700;
+      color: #111;
+    }
+
+    .detail-clinical {
+      margin-top: 14px;
+      background: #f6f8ec;
+      border-left: 3px solid #9bbb00;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #222;
+      font-weight: 600;
+    }
+
+    .detail-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-detail-primary {
+      background: #0c0c0c;
+      color: var(--neon);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 3px;
+    }
+
+    .btn-detail-outline {
+      border: 1px solid #111;
+      color: #111;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 3px;
+    }
+
+    /* Compare Table Modal */
+    .compare-modal-body {
+      padding: 28px 28px 32px;
+    }
+
+    .compare-modal-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      border-bottom: 1px solid var(--line-light);
+      padding: 12px 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: #666;
+      width: 110px;
+    }
+
+    .compare-thumb {
+      height: 110px;
+      width: auto;
+      margin: 0 auto 8px;
+      object-fit: contain;
+    }
+
+    /* Notify Modal */
+    .notify-modal-card {
+      max-width: 440px;
+      background: #121212;
+      color: var(--white);
+      border: 1px solid rgba(212, 255, 0, 0.35);
+      padding: 28px;
+    }
+
+    .notify-modal-card .modal-close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .notify-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #080808;
+      color: #fff;
+      font-size: 14px;
+      margin: 16px 0 12px;
+    }
+
+    .btn-notify-submit {
+      width: 100%;
+      background: var(--neon);
+      color: #0b0b0b;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 13px;
+      border-radius: 3px;
+    }
+
+    /* ============================================================
+       6. RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1140px) {
+      .catalog-main {
+        grid-template-columns: 265px minmax(0, 1fr);
+        gap: 32px;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 48px 24px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .gnb-links .gnb-link { display: none; }
+      .catalog-main {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .filter-sidebar {
+        position: static;
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .detail-media {
+        border-right: none;
+        border-bottom: 1px solid var(--line-light);
+        padding: 24px;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .top-return-bar { height: 48px; }
+      .btn-mobile-preview { display: none; }
+      .catalog-title { font-size: 64px; }
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 14px;
+      }
+      .product-stage { height: 205px; }
+      .btn-card-compare { opacity: 1; transform: none; font-size: 10px; padding: 3px 6px; }
+      .product-name { font-size: 13px; }
+      .product-price { font-size: 14.5px; }
+      .btn-earlybird-outline { width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- 1. TOP NEON STRIP (1.jpg) -->
+  <div class="top-return-bar">
+    <div class="top-return-inner">
+      <a href="./카테고리 v1 모바일.html" class="btn-mobile-preview">430px 모바일 버전 보기 →</a>
+      <a href="./halo_v2.html" class="btn-back-main">← 메인 홈으로 돌아가기</a>
+    </div>
+  </div>
+
+  <!-- 2. BLACK GEAR LAB GNB (2.jpg) -->
+  <header class="site-gnb">
+    <div class="gnb-inner">
+      <a href="./halo_v2.html" class="gnb-brand">
+        <span class="gnb-logo-box">HALO</span>
+        <span class="gnb-lab-text">GEAR LAB</span>
+      </a>
+      <nav class="gnb-links" aria-label="Category Navigation">
+        <a href="./halo_v2.html" class="gnb-home-pill">← 메인 홈 (Home)</a>
+        <a href="./브랜드 v4.html" class="gnb-link">브랜드 소개 →</a>
+        <a href="./halo_v2.html#rd-process" class="gnb-link">R&amp;D 연구실</a>
+        <a href="#top" class="gnb-link is-active">카테고리 기어 (19 SKUs)</a>
+        <a href="./halo_v2.html#routine" class="gnb-link">Pre/In/Post 루틴</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 3. CATALOG HERO TITLE (3.jpg) -->
+  <section class="catalog-hero">
+    <h1 class="catalog-title">CATALOG</h1>
+  </section>
+
+  <!-- 4. FILTER SIDEBAR + 3-COLUMN PRODUCT GRID (3.jpg) -->
+  <main class="catalog-main">
+    <aside class="filter-sidebar" aria-label="Product Filters">
+      <div class="filter-top">
+        <span class="filter-top-label">FILTER</span>
+        <button type="button" class="btn-filter-reset" id="resetFiltersBtn">Reset ↺</button>
+      </div>
+
+      <div class="filter-group">
+        <h2 class="filter-group-title">Sport Collection</h2>
+        <div class="filter-chips" data-filter-group="collection">
+          <button type="button" class="chip-btn is-active" data-value="all">All (19)</button>
+          <button type="button" class="chip-btn" data-value="running">Running (4)</button>
+          <button type="button" class="chip-btn" data-value="hiking">Hiking (3)</button>
+          <button type="button" class="chip-btn" data-value="water">Water (3)</button>
+          <button type="button" class="chip-btn" data-value="court">Court / Field (3)</button>
+          <button type="button" class="chip-btn" data-value="training">Training (3)</button>
+          <button type="button" class="chip-btn" data-value="care">Care / Essential (3)</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h2 class="filter-group-title">Phase</h2>
+        <div class="filter-chips" data-filter-group="phase">
+          <button type="button" class="chip-btn is-active" data-value="all">All Phases</button>
+          <button type="button" class="chip-btn" data-value="In">In</button>
+          <button type="button" class="chip-btn" data-value="Post">Post</button>
+          <button type="button" class="chip-btn" data-value="Pre">Pre</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h2 class="filter-group-title">Formulation</h2>
+        <div class="filter-chips" data-filter-group="formulation">
+          <button type="button" class="chip-btn is-active" data-value="all">All Types</button>
+          <button type="button" class="chip-btn" data-value="Stick">Stick</button>
+          <button type="button" class="chip-btn" data-value="Mist">Mist</button>
+          <button type="button" class="chip-btn" data-value="Gel / Serum">Gel / Serum</button>
+          <button type="button" class="chip-btn" data-value="Balm (Hard Wax)">Balm (Hard Wax)</button>
+          <button type="button" class="chip-btn" data-value="Cushion (Mesh)">Cushion (Mesh)</button>
+          <button type="button" class="chip-btn" data-value="Powder">Powder</button>
+          <button type="button" class="chip-btn" data-value="Patch / Kit">Patch / Kit</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h2 class="filter-group-title">Function</h2>
+        <div class="filter-chips" data-filter-group="func">
+          <button type="button" class="chip-btn is-active" data-value="all">All Functions</button>
+          <button type="button" class="chip-btn" data-value="One-Hand Carry">One-Hand Carry</button>
+          <button type="button" class="chip-btn" data-value="Water Resistance">Water Resistance</button>
+          <button type="button" class="chip-btn" data-value="Zero Sebum / Non-Slip">Zero Sebum / Non-Slip</button>
+          <button type="button" class="chip-btn" data-value="Rapid Cooling">Rapid Cooling</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h2 class="filter-group-title">Sort By</h2>
+        <select class="sort-select" id="sortSelect" aria-label="정렬 기준">
+          <option value="sku">Flagship First (#01~#19)</option>
+          <option value="flagship">Core Flagship Priority</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </aside>
+
+    <section class="catalog-grid-wrap" aria-label="Product List">
+      <div class="catalog-status-bar">
+        <div class="catalog-count">전체 <strong id="visibleCount">19</strong>개 기어</div>
+        <div class="active-tags" id="activeTags"></div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <!-- 5. CLOSING & WHITE EDITORIAL FOOTER (4.jpg) -->
+  <section class="closing-section">
+    <div class="footer-container">
+      <div class="closing-top">
+        <div>
+          <div class="closing-eyebrow">READY WHEN YOU ARE</div>
+          <h2 class="closing-title">NEVER STOP<br />THE MOTION</h2>
+        </div>
+        <div class="closing-cta-row">
+          <button type="button" class="btn-earlybird-outline" id="openNotifyBtn">
+            <span>15% 얼리버드 출시 알림</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>EXPLORE</h4>
+          <ul>
+            <li><a href="./브랜드 v4.html">브랜드 이야기</a></li>
+            <li><a href="#top">16종 전체 기어</a></li>
+            <li><a href="./halo_v2.html#rd-process">기술 · 검증</a></li>
+            <li><a href="./halo_v2.html#routine">운동 전·중·후 루틴</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>COLLECTIONS</h4>
+          <ul>
+            <li><a href="#top" data-quick-col="running">시티 러닝 &amp; 마라톤</a></li>
+            <li><a href="#top" data-quick-col="hiking">트레일 하이킹 &amp; 클라이밍</a></li>
+            <li><a href="#top" data-quick-col="water">서핑 &amp; 수상 액티브</a></li>
+            <li><a href="#top" data-quick-col="court">테니스 &amp; 골프 라운딩</a></li>
+            <li><a href="#top" data-quick-col="training">피트니스 &amp; 크로스핏</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>GEAR SUPPORT</h4>
+          <ul>
+            <li><a href="#top" id="footerCompareLink">전체 스펙 비교</a></li>
+            <li><a href="#top" id="footerNotifyLink">출시 알림 신청</a></li>
+            <li><a href="./브랜드 v4.html#storeSection">브랜드 · 고객지원 정보 +</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>HALO KINETIC GEAR LAB</h4>
+          <div class="footer-brand-note">NO-TOUCH COOLING<br />SUNCARE GEAR</div>
+          <p class="footer-disclaimer">
+            제품·수치·임상·사용자 데이터는<br />
+            포트폴리오 설계를 위한 가상 정보입니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mega-halo-wrap" aria-label="HALO">
+      <div class="mega-halo-word">
+        <span>H</span><span>A</span><span>L</span><span>O</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING COMPARE DOCK -->
+  <div class="compare-dock" id="compareDock" aria-live="polite">
+    <div class="compare-dock-items" id="compareDockItems"></div>
+    <button type="button" class="btn-open-compare" id="openCompareModalBtn">스펙 비교 보기 →</button>
+  </div>
+
+  <!-- PRODUCT QUICK VIEW MODAL -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" data-close-modal>&times;</button>
+      <div class="detail-grid">
+        <div class="detail-media">
+          <img id="detailImg" src="" alt="" />
+        </div>
+        <div class="detail-body">
+          <div>
+            <div class="detail-sku" id="detailSku"></div>
+            <h3 class="detail-title" id="detailTitle"></h3>
+            <div class="detail-en" id="detailEn"></div>
+            <div class="detail-price" id="detailPrice"></div>
+            <div class="detail-spec-list" id="detailSpecs"></div>
+            <div class="detail-clinical" id="detailClinical"></div>
+          </div>
+          <div class="detail-actions">
+            <button type="button" class="btn-detail-outline" id="detailCompareBtn">+ 비교함 담기</button>
+            <button type="button" class="btn-detail-primary" id="detailNotifyBtn">출시 알림 신청 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARE MODAL -->
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" data-close-modal>&times;</button>
+      <div class="compare-modal-body">
+        <h3 class="compare-modal-title" id="compareModalTitle">HALO GEAR SPEC COMPARISON</h3>
+        <div id="compareTableWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EARLY BIRD MODAL -->
+  <div class="modal-backdrop" id="notifyModal" role="dialog" aria-modal="true" aria-labelledby="notifyModalTitle">
+    <div class="modal-card notify-modal-card">
+      <button type="button" class="modal-close-btn" data-close-modal>&times;</button>
+      <h3 id="notifyModalTitle" style="font-size:20px; font-weight:800; color:var(--neon); margin-bottom:8px;">EARLY BIRD 15% 출시 알림</h3>
+      <p style="font-size:13.5px; color:rgba(255,255,255,0.72); line-height:1.6;">
+        HALO 공식 런칭 소식과 얼리버드 15% 혜택을 이메일로 가장 먼저 받아보세요.
+      </p>
+      <form id="notifyForm">
+        <input type="email" required class="notify-input" placeholder="이메일 주소를 입력하세요 (예: runner@halo.kr)" />
+        <button type="submit" class="btn-notify-submit">알림 신청 완료</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PRODUCTS = [
+        {
+          id: 1, sku: 'HALO 01', flagship: true,
+          nameKo: '카라비너 퀵 쿨링 선 스틱', nameEn: 'Quick Cooling Sun Stick',
+          price: 38000, img: './halo_category_v1_assets/cat_01.jpg',
+          collection: 'running', sportLabel: '시티 러닝 & 마라톤',
+          phases: ['In'], formulation: 'Stick',
+          funcs: ['One-Hand Carry', 'Rapid Cooling'],
+          vol: '20g · 에어리 밤 스틱', spf: 'SPF50+ PA++++',
+          metric: '0초 무정지 · -4.2℃ 쿨다운',
+          clinical: '손 오염 0.0% 검증 · 피부 표면 온도 -4.2℃ 강하 실측'
+        },
+        {
+          id: 2, sku: 'HALO 02', flagship: false,
+          nameKo: '에어로 쿨링 질소 미스트', nameEn: 'Quick Cooling Nitrogen Mist',
+          price: 39000, img: './halo_category_v1_assets/cat_02.jpg',
+          collection: 'running', sportLabel: '사이클 & 로드 바이크',
+          phases: ['Pre', 'In', 'Post'], formulation: 'Mist',
+          funcs: ['One-Hand Carry', 'Rapid Cooling'],
+          vol: '120ml · 360° 질소 미스트', spf: 'SPF50+ PA++++',
+          metric: '3초 퀵드라이 · -3.9℃ 쿨링',
+          clinical: '분사 즉시 피부 온도 -3.9℃ 급속 쿨다운 실측'
+        },
+        {
+          id: 3, sku: 'HALO 03', flagship: false,
+          nameKo: 'UV 쉴드 스포츠 패치', nameEn: 'UV Shield Sports Patch',
+          price: 26000, img: './halo_category_v1_assets/cat_03.jpg',
+          collection: 'running', sportLabel: '42.195km 마라톤',
+          phases: ['Pre', 'In'], formulation: 'Patch / Kit',
+          funcs: ['Water Resistance', 'Rapid Cooling'],
+          vol: '1 SET · 페이스 UV 프로텍션 패치', spf: 'SPF50+ PA++++',
+          metric: '풀코스 42.195km 밀착 유지',
+          clinical: '강한 자외선 집중 차단 · 땀 밀착 테스트 통과'
+        },
+        {
+          id: 4, sku: 'HALO 04', flagship: false,
+          nameKo: '42.195km 엔듀런스 선 젤', nameEn: '42.195km Endurance Sun Gel',
+          price: 34000, img: './halo_category_v1_assets/cat_04.jpg',
+          collection: 'running', sportLabel: '혹서기 장거리 LSD',
+          phases: ['Pre', 'In'], formulation: 'Gel / Serum',
+          funcs: ['Water Resistance', 'Rapid Cooling'],
+          vol: '90ml · 롱래스팅 수분 젤', spf: 'SPF50+ PA++++',
+          metric: '5시간 연속 지속',
+          clinical: '혹서기 5시간 체온 과열 방어 임상 통과'
+        },
+        {
+          id: 5, sku: 'HALO 05', flagship: true,
+          nameKo: '워터프루프 UV 디펜스 젤', nameEn: 'UV Defense Gel',
+          price: 32000, img: './halo_category_v1_assets/cat_05.jpg',
+          collection: 'hiking', sportLabel: '트레일러닝 & 하이킹',
+          phases: ['Pre', 'In'], formulation: 'Gel / Serum',
+          funcs: ['Water Resistance'],
+          vol: '60ml · 세라마이드 수분 젤', spf: 'SPF50+ PA++++',
+          metric: '5시간 내수 지속',
+          clinical: '내수성 시험 및 고산 칼바람 피부 장벽 강화 검증'
+        },
+        {
+          id: 6, sku: 'HALO 06', flagship: false,
+          nameKo: '프릭션 논슬립 선 파우더', nameEn: 'Friction Non-Slip Sun Powder',
+          price: 33000, img: './halo_category_v1_assets/cat_06.jpg',
+          collection: 'hiking', sportLabel: '암벽 클라이밍 & 릿지',
+          phases: ['In'], formulation: 'Powder',
+          funcs: ['Zero Sebum / Non-Slip'],
+          vol: '12g · 미네랄 세범 파우더', spf: 'SPF50+ PA++++',
+          metric: '홀드 마찰계수 99.4% 유지',
+          clinical: '초크백 연동 · 손바닥 땀 흡착 및 마찰력 보존 입증'
+        },
+        {
+          id: 7, sku: 'HALO 07', flagship: false,
+          nameKo: '트레일 리커버리 쿨링 패치', nameEn: 'Trail Recovery Cooling Patch',
+          price: 28000, img: './halo_category_v1_assets/cat_07.jpg',
+          collection: 'hiking', sportLabel: '산행 완료 후 리커버리',
+          phases: ['Post'], formulation: 'Patch / Kit',
+          funcs: ['Rapid Cooling'],
+          vol: '5회분 · 하이드로겔 쿨링 패치', spf: 'SPF50+ PA++++',
+          metric: '40분 -5.0℃ 집중 진정',
+          clinical: '피부 자극 지수 0.00 무자극 판정 완료'
+        },
+        {
+          id: 8, sku: 'HALO 08', flagship: true,
+          nameKo: '오션 세이프 징크 미네랄 리프 쉴드', nameEn: 'Ocean Safe Zinc Mineral Reef Shield',
+          price: 36000, img: './halo_category_v1_assets/cat_08.jpg',
+          collection: 'water', sportLabel: '서핑 & 수상 액티브',
+          phases: ['Pre', 'In'], formulation: 'Gel / Serum',
+          funcs: ['Water Resistance'],
+          vol: '50ml · 100% 논나노 무기자차', spf: 'SPF50+ PA++++',
+          metric: '80분 지속 방수 · Reef-Safe',
+          clinical: '옥시벤존·옥티녹세이트 100% 배제 해양 안전 기준 충족'
+        },
+        {
+          id: 9, sku: 'HALO 09', flagship: false,
+          nameKo: '솔트 리셋 애프터 워터 미스트', nameEn: 'Salt Reset After-Water Mist',
+          price: 32000, img: './halo_category_v1_assets/cat_09.jpg',
+          collection: 'water', sportLabel: '서핑 세션 직후 해변',
+          phases: ['Post'], formulation: 'Mist',
+          funcs: ['Rapid Cooling'],
+          vol: '150ml · 진정 전해질 미스트', spf: 'After-Water Care',
+          metric: '염분 잔여물 98.7% 중화 세정',
+          clinical: '해수 건조 후 소금 결정 중화 및 즉각 진정 입증'
+        },
+        {
+          id: 10, sku: 'HALO 10', flagship: false,
+          nameKo: '트라이애슬론 아이언 밤', nameEn: 'Triathlon Iron Balm',
+          price: 42000, img: './halo_category_v1_assets/cat_10.jpg',
+          collection: 'water', sportLabel: '트라이애슬론 철인3종',
+          phases: ['In'], formulation: 'Balm (Hard Wax)',
+          funcs: ['Water Resistance'],
+          vol: '40g · 고밀도 왁스 밤', spf: 'SPF50+ PA++++',
+          metric: '6시간 극한 복합 방수',
+          clinical: '수영·사이클·마라톤 해수/땀 혼합 6시간 방수 통과'
+        },
+        {
+          id: 11, sku: 'HALO 11', flagship: true,
+          nameKo: '제로 슬립 그립 쿨링 쿠션', nameEn: 'Zero-Slip Grip Cooling Cushion',
+          price: 37000, img: './halo_category_v1_assets/cat_11.jpg',
+          collection: 'court', sportLabel: '테니스 & 골프',
+          phases: ['In'], formulation: 'Cushion (Mesh)',
+          funcs: ['One-Hand Carry', 'Zero Sebum / Non-Slip', 'Rapid Cooling'],
+          vol: '15g · 무유분 메쉬 쿠션', spf: 'SPF50+ PA++++',
+          metric: '4시간 논슬립 · 유분 묻음 0.0%',
+          clinical: '라켓·클럽 오버그립 유분 묻음 0.0% 실측 완료'
+        },
+        {
+          id: 12, sku: 'HALO 12', flagship: false,
+          nameKo: 'UV 반사 페어웨이 선 젤', nameEn: 'UV Reflect Fairway Sun Gel',
+          price: 35000, img: './halo_category_v1_assets/cat_12.jpg',
+          collection: 'court', sportLabel: '골프 18홀 라운딩',
+          phases: ['Pre'], formulation: 'Gel / Serum',
+          funcs: ['Water Resistance'],
+          vol: '70ml · 잔디 반사광 차단 젤', spf: 'SPF50+ PA++++',
+          metric: '18홀 5시간 · 반사광 97.8% 차단',
+          clinical: '지면 잔디 반사 자외선 듀얼 방어 97.8% 실측'
+        },
+        {
+          id: 13, sku: 'HALO 13', flagship: false,
+          nameKo: '퀵 앱소브 매치 선 플루이드', nameEn: 'Quick-Absorb Match Sun Fluid',
+          price: 34000, img: './halo_category_v1_assets/cat_13.jpg',
+          collection: 'court', sportLabel: '테니스 풀세트 랠리',
+          phases: ['In'], formulation: 'Gel / Serum',
+          funcs: ['Zero Sebum / Non-Slip'],
+          vol: '60ml · 무향 톤매치 플루이드', spf: 'SPF50+ PA++++',
+          metric: '10초 급속 흡수 · No-Sting',
+          clinical: '안자극 인체적용시험 무자극 판정 통과'
+        },
+        {
+          id: 14, sku: 'HALO 14', flagship: true,
+          nameKo: '히트 쉴드 워터 쿨링 선 패드', nameEn: 'Heat Shield Water-Cooling Sun Pad',
+          price: 32000, img: './halo_category_v1_assets/cat_14.jpg',
+          collection: 'training', sportLabel: '피트니스 & 크로스핏',
+          phases: ['Pre', 'In'], formulation: 'Patch / Kit',
+          funcs: ['Zero Sebum / Non-Slip', 'Rapid Cooling'],
+          vol: '30 pads · 즉각 쿨링 선 패드', spf: 'SPF50+ PA++++',
+          metric: '즉각 쿨링 · 바벨 마찰력 99.1%',
+          clinical: '고강도 트레이닝 열감 케어 및 미끄럼 방지 설계'
+        },
+        {
+          id: 15, sku: 'HALO 15', flagship: false,
+          nameKo: '스웨트프루프 옥시젠 플루이드', nameEn: 'Sweatproof Oxygen Fluid',
+          price: 34000, img: './halo_category_v1_assets/cat_15.jpg',
+          collection: 'training', sportLabel: '체육관 고강도 트레이닝',
+          phases: ['Pre'], formulation: 'Gel / Serum',
+          funcs: ['Water Resistance', 'Zero Sebum / Non-Slip'],
+          vol: '50ml · 고통기성 산소 플루이드', spf: 'SPF50+ PA++++',
+          metric: 'Non-Comedogenic 모공 비폐색',
+          clinical: '고강도 웨이트 중 호흡 에어막 · 모공 비폐색 인증'
+        },
+        {
+          id: 16, sku: 'HALO 16', flagship: false,
+          nameKo: '어반 쉴드 포켓 기어 키트', nameEn: 'Urban Shield Pocket Gear Kit',
+          price: 54000, img: './halo_category_v1_assets/cat_16.jpg',
+          collection: 'training', sportLabel: '헬스장 & 야외 인터벌',
+          phases: ['Pre', 'In', 'Post'], formulation: 'Patch / Kit',
+          funcs: ['One-Hand Carry', 'Rapid Cooling'],
+          vol: '3종 키트 · AL 카라비너 포켓 파우치', spf: 'SPF50+ PA++++',
+          metric: '도심 지열 차단 91.5%',
+          clinical: '스틱+타올+카라비너 파우치 올인원 휴대 시스템'
+        },
+        {
+          id: 17, sku: 'HALO 17', flagship: false,
+          nameKo: 'UV 리커버리 쿨링 마스크 팩', nameEn: 'Hydrogel Mask Pack',
+          price: 29000, img: './halo_category_v1_assets/cat_17.jpg',
+          collection: 'care', sportLabel: '전 스포츠 운동 후 회복',
+          phases: ['Post'], formulation: 'Patch / Kit',
+          funcs: ['Rapid Cooling'],
+          vol: '5매입 · 하이드로겔 마스크 팩', spf: 'SPF50+ PA++++',
+          metric: '20분 집중 쿨링 리커버리',
+          clinical: '강한 자외선 노출 후 달아오른 피부 진정·수분 공급'
+        },
+        {
+          id: 18, sku: 'HALO 18', flagship: false,
+          nameKo: 'UV 쉴드 립 밤', nameEn: 'UV Shield Lip Balm',
+          price: 19000, img: './halo_category_v1_assets/cat_18.jpg',
+          collection: 'care', sportLabel: '러닝 & 아웃도어 공통',
+          phases: ['In', 'Post'], formulation: 'Stick',
+          funcs: ['One-Hand Carry'],
+          vol: '3.5g · 클립형 하드 스틱 립밤', spf: 'SPF30',
+          metric: '아웃도어 키링 휴대 재도포',
+          clinical: '무향 스포츠 입술 UV 쉴드 · 간편 클립 연결 구조'
+        },
+        {
+          id: 19, sku: 'HALO 19', flagship: false,
+          nameKo: 'UV 스칼프 디펜스 스프레이', nameEn: 'UV Scalp Defense Spray',
+          price: 28000, img: './halo_category_v1_assets/cat_19.jpg',
+          collection: 'care', sportLabel: '야외 러닝·골프 두피 보호',
+          phases: ['Pre', 'In'], formulation: 'Mist',
+          funcs: ['One-Hand Carry', 'Zero Sebum / Non-Slip', 'Rapid Cooling'],
+          vol: '50ml · 초경량 두피 UV 스프레이', spf: 'SPF50+ PA+++',
+          metric: '떡짐 없는 드라이 두피 쿨링',
+          clinical: '정수리·가르마 직사광선 열감 완화 및 비끈적임 포뮬러'
+        }
+      ];
+
+      const state = {
+        collection: 'all',
+        phase: 'all',
+        formulation: 'all',
+        func: 'all',
+        sort: 'sku',
+        compareIds: [],
+        activeDetailId: null
+      };
+
+      const gridEl = document.getElementById('productGrid');
+      const countEl = document.getElementById('visibleCount');
+      const activeTagsEl = document.getElementById('activeTags');
+      const sortEl = document.getElementById('sortSelect');
+      const compareDock = document.getElementById('compareDock');
+      const compareDockItems = document.getElementById('compareDockItems');
+      const detailModal = document.getElementById('detailModal');
+      const compareModal = document.getElementById('compareModal');
+      const notifyModal = document.getElementById('notifyModal');
+
+      const formatPrice = (n) => '₩' + n.toLocaleString('ko-KR');
+
+      function getFilteredProducts() {
+        let list = PRODUCTS.filter((p) => {
+          if (state.collection !== 'all' && p.collection !== state.collection) return false;
+          if (state.phase !== 'all' && !p.phases.includes(state.phase)) return false;
+          if (state.formulation !== 'all' && p.formulation !== state.formulation) return false;
+          if (state.func !== 'all' && !p.funcs.includes(state.func)) return false;
+          return true;
+        });
+
+        if (state.sort === 'flagship') {
+          list = [...list].sort((a, b) => Number(b.flagship) - Number(a.flagship) || a.id - b.id);
+        } else if (state.sort === 'price-asc') {
+          list = [...list].sort((a, b) => a.price - b.price || a.id - b.id);
+        } else if (state.sort === 'price-desc') {
+          list = [...list].sort((a, b) => b.price - a.price || a.id - b.id);
+        } else {
+          list = [...list].sort((a, b) => a.id - b.id);
+        }
+        return list;
+      }
+
+      function syncChipUI() {
+        ['collection', 'phase', 'formulation', 'func'].forEach((group) => {
+          const container = document.querySelector(`[data-filter-group="${group}"]`);
+          if (!container) return;
+          container.querySelectorAll('.chip-btn').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.value === state[group]);
+          });
+        });
+        sortEl.value = state.sort;
+      }
+
+      function renderActiveTags() {
+        const labels = {
+          collection: { running: 'Running', hiking: 'Hiking', water: 'Water', court: 'Court / Field', training: 'Training', care: 'Care / Essential' }
+        };
+        const pills = [];
+        if (state.collection !== 'all') pills.push({ group: 'collection', label: labels.collection[state.collection] });
+        if (state.phase !== 'all') pills.push({ group: 'phase', label: `Phase: ${state.phase}` });
+        if (state.formulation !== 'all') pills.push({ group: 'formulation', label: state.formulation });
+        if (state.func !== 'all') pills.push({ group: 'func', label: state.func });
+
+        activeTagsEl.innerHTML = pills.map((t) =>
+          `<span class="active-tag-pill">${t.label} <button type="button" data-clear-group="${t.group}" aria-label="제거">&times;</button></span>`
+        ).join('');
+      }
+
+      function renderGrid() {
+        const items = getFilteredProducts();
+        countEl.textContent = String(items.length);
+        renderActiveTags();
+
+        if (!items.length) {
+          gridEl.innerHTML = `
+            <div class="empty-state">
+              <p>선택하신 조건에 일치하는 HALO 기어가 없습니다.</p>
+              <button type="button" class="btn-empty-reset" id="emptyResetBtn">전체 필터 초기화</button>
+            </div>
+          `;
+          document.getElementById('emptyResetBtn')?.addEventListener('click', resetFilters);
+          return;
+        }
+
+        gridEl.innerHTML = items.map((p, idx) => {
+          const isAdded = state.compareIds.includes(p.id);
+          return `
+            <article class="product-card" data-product-id="${p.id}" style="animation-delay:${Math.min(idx * 25, 240)}ms;">
+              <div class="product-stage">
+                <div class="card-top-badges">
+                  <span class="sku-pill ${p.flagship ? 'is-flagship' : ''}">${p.flagship ? 'FLAGSHIP · ' : ''}${p.sku}</span>
+                  <button type="button" class="btn-card-compare ${isAdded ? 'is-added' : ''}" data-compare-id="${p.id}">
+                    ${isAdded ? '✓ 비교함' : '+ 비교'}
+                  </button>
+                </div>
+                <img src="${p.img}" alt="${p.nameKo}" loading="lazy" />
+              </div>
+              <div class="product-meta">
+                <h3 class="product-name">${p.nameKo}</h3>
+                <div class="product-sub">${p.nameEn}</div>
+                <div class="product-price">${formatPrice(p.price)}</div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderCompareDock() {
+        if (!state.compareIds.length) {
+          compareDock.classList.remove('is-visible');
+          compareDockItems.innerHTML = '';
+          return;
+        }
+        compareDock.classList.add('is-visible');
+        compareDockItems.innerHTML = state.compareIds.map((id) => {
+          const p = PRODUCTS.find((x) => x.id === id);
+          if (!p) return '';
+          return `<span class="dock-chip">${p.sku} <button type="button" data-remove-compare="${p.id}" aria-label="제거">&times;</button></span>`;
+        }).join('');
+      }
+
+      function toggleCompare(id) {
+        const idx = state.compareIds.indexOf(id);
+        if (idx >= 0) {
+          state.compareIds.splice(idx, 1);
+        } else {
+          if (state.compareIds.length >= 3) {
+            alert('스펙 비교는 최대 3개 기어까지 가능합니다.');
+            return;
+          }
+          state.compareIds.push(id);
+        }
+        renderGrid();
+        renderCompareDock();
+        if (state.activeDetailId === id) {
+          updateDetailCompareBtn(id);
+        }
+      }
+
+      function updateDetailCompareBtn(id) {
+        const btn = document.getElementById('detailCompareBtn');
+        const added = state.compareIds.includes(id);
+        btn.textContent = added ? '✓ 비교함에 담김' : '+ 비교함 담기';
+      }
+
+      function openDetail(id) {
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p) return;
+        state.activeDetailId = id;
+        document.getElementById('detailImg').src = p.img;
+        document.getElementById('detailImg').alt = p.nameKo;
+        document.getElementById('detailSku').innerHTML = `<span>${p.sku}</span>${p.flagship ? '<span class="detail-flagship">FLAGSHIP</span>' : ''}`;
+        document.getElementById('detailTitle').textContent = p.nameKo;
+        document.getElementById('detailEn').textContent = p.nameEn;
+        document.getElementById('detailPrice').textContent = formatPrice(p.price);
+        document.getElementById('detailSpecs').innerHTML = `
+          <div class="spec-box"><span>타겟 스포츠</span><strong>${p.sportLabel}</strong></div>
+          <div class="spec-box"><span>운동 단계</span><strong>${p.phases.join(' / ')}</strong></div>
+          <div class="spec-box"><span>제형 &amp; 용량</span><strong>${p.vol}</strong></div>
+          <div class="spec-box"><span>자외선 지수</span><strong>${p.spf}</strong></div>
+          <div class="spec-box" style="grid-column:1 / -1;"><span>핵심 퍼포먼스</span><strong>${p.metric}</strong></div>
+        `;
+        document.getElementById('detailClinical').textContent = `검증 기준 · ${p.clinical}`;
+        updateDetailCompareBtn(id);
+        detailModal.classList.add('is-open');
+      }
+
+      function openCompareModal() {
+        if (!state.compareIds.length) {
+          state.compareIds = [1, 2, 11];
+          renderGrid();
+          renderCompareDock();
+        }
+        const selected = state.compareIds.map((id) => PRODUCTS.find((x) => x.id === id)).filter(Boolean);
+        document.getElementById('compareTableWrap').innerHTML = `
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>항목</th>
+                ${selected.map((p) => `
+                  <th>
+                    <img src="${p.img}" alt="${p.nameKo}" class="compare-thumb" />
+                    <div style="font-size:12px; color:#777;">${p.sku}</div>
+                    <div style="font-size:14px; font-weight:800; color:#111;">${p.nameKo}</div>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>가격</td>${selected.map((p) => `<td><strong>${formatPrice(p.price)}</strong></td>`).join('')}</tr>
+              <tr><td>타겟 스포츠</td>${selected.map((p) => `<td>${p.sportLabel}</td>`).join('')}</tr>
+              <tr><td>운동 단계</td>${selected.map((p) => `<td>${p.phases.join(' / ')}</td>`).join('')}</tr>
+              <tr><td>제형 · 용량</td>${selected.map((p) => `<td>${p.vol}</td>`).join('')}</tr>
+              <tr><td>자외선 지수</td>${selected.map((p) => `<td>${p.spf}</td>`).join('')}</tr>
+              <tr><td>핵심 지표</td>${selected.map((p) => `<td>${p.metric}</td>`).join('')}</tr>
+            </tbody>
+          </table>
+        `;
+        compareModal.classList.add('is-open');
+      }
+
+      function resetFilters() {
+        state.collection = 'all';
+        state.phase = 'all';
+        state.formulation = 'all';
+        state.func = 'all';
+        state.sort = 'sku';
+        syncChipUI();
+        renderGrid();
+      }
+
+      const closeModals = () => {
+        detailModal.classList.remove('is-open');
+        compareModal.classList.remove('is-open');
+        notifyModal.classList.remove('is-open');
+      };
+
+      /* Event Delegation */
+      document.querySelectorAll('[data-filter-group]').forEach((groupEl) => {
+        groupEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.chip-btn');
+          if (!btn) return;
+          state[groupEl.dataset.filterGroup] = btn.dataset.value;
+          syncChipUI();
+          renderGrid();
+        });
+      });
+
+      sortEl.addEventListener('change', () => {
+        state.sort = sortEl.value;
+        renderGrid();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
+
+      activeTagsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-clear-group]');
+        if (!btn) return;
+        state[btn.dataset.clearGroup] = 'all';
+        syncChipUI();
+        renderGrid();
+      });
+
+      gridEl.addEventListener('click', (e) => {
+        const cmpBtn = e.target.closest('[data-compare-id]');
+        if (cmpBtn) {
+          e.stopPropagation();
+          toggleCompare(Number(cmpBtn.dataset.compareId));
+          return;
+        }
+        const card = e.target.closest('[data-product-id]');
+        if (card) openDetail(Number(card.dataset.productId));
+      });
+
+      compareDockItems.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-compare]');
+        if (btn) toggleCompare(Number(btn.dataset.removeCompare));
+      });
+
+      document.getElementById('openCompareModalBtn').addEventListener('click', openCompareModal);
+      document.getElementById('footerCompareLink').addEventListener('click', (e) => { e.preventDefault(); openCompareModal(); });
+
+      document.getElementById('detailCompareBtn').addEventListener('click', () => {
+        if (state.activeDetailId != null) toggleCompare(state.activeDetailId);
+      });
+      document.getElementById('detailNotifyBtn').addEventListener('click', () => {
+        closeModals();
+        notifyModal.classList.add('is-open');
+      });
+
+      document.getElementById('openNotifyBtn').addEventListener('click', () => notifyModal.classList.add('is-open'));
+      document.getElementById('footerNotifyLink').addEventListener('click', (e) => { e.preventDefault(); notifyModal.classList.add('is-open'); });
+
+      document.querySelectorAll('[data-quick-col]').forEach((link) => {
+        link.addEventListener('click', () => {
+          state.collection = link.dataset.quickCol;
+          syncChipUI();
+          renderGrid();
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', closeModals));
+      [detailModal, compareModal, notifyModal].forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) closeModals(); }));
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModals(); });
+
+      document.getElementById('notifyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('얼리버드 15% 출시 알림 신청이 완료되었습니다.');
+        e.target.reset();
+        closeModals();
+      });
+
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
