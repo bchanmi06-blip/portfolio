@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALO — 브랜드 소개 (v4)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Impact,sans-serif' font-size='34' fill='%23d4ff00'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;600;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --neon: #d4ff00;
+      --black: #0f0f0f;
+      --black-deep: #090909;
+      --white: #ffffff;
+      --font-display: 'Anton', 'Oswald', Impact, sans-serif;
+      --font-kr: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container: 1320px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-kr);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px);
+    }
+
+    /* ============================================================
+       HEADER — 스크롤 축소 & 배경 명도 연동 색상 전환
+       ============================================================ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .top-announcement {
+      background: var(--neon);
+      color: var(--black-deep);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      transition: height 0.32s var(--ease-out-expo), opacity 0.25s ease;
+    }
+
+    .site-header.is-scrolled .top-announcement {
+      height: 0;
+      opacity: 0;
+    }
+
+    .top-announcement-inner {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gnb {
+      background: rgba(15, 15, 15, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      height: 58px;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      transition: height 0.32s var(--ease-out-expo), background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .site-header.is-scrolled .gnb {
+      height: 48px;
+    }
+
+    .site-header.theme-light .gnb {
+      background: rgba(255, 255, 255, 0.9);
+      color: #0d0d0d;
+      border-bottom-color: rgba(0, 0, 0, 0.09);
+    }
+
+    .site-header.theme-light .gnb-nav { color: rgba(13, 13, 13, 0.68); }
+    .site-header.theme-light .gnb-nav a:hover,
+    .site-header.theme-light .gnb-nav a.is-active { color: #0d0d0d; font-weight: 800; }
+    .site-header.theme-light .gnb-logo { color: #0d0d0d; }
+    .site-header.theme-light .btn-compare { border-color: rgba(13, 13, 13, 0.28); color: #0d0d0d; }
+    .site-header.theme-light .compare-badge,
+    .site-header.theme-light .btn-notify { background: #0d0d0d; color: var(--neon); }
+
+    .site-header.theme-lime .gnb {
+      background: rgba(212, 255, 0, 0.84);
+      color: #0b0b0b;
+      border-bottom-color: rgba(11, 11, 11, 0.14);
+    }
+
+    .site-header.theme-lime .gnb-nav { color: rgba(11, 11, 11, 0.72); }
+    .site-header.theme-lime .gnb-nav a:hover,
+    .site-header.theme-lime .gnb-nav a.is-active { color: #000000; font-weight: 800; }
+    .site-header.theme-lime .gnb-logo { color: #000000; }
+    .site-header.theme-lime .btn-compare { border-color: rgba(11, 11, 11, 0.32); color: #0b0b0b; }
+    .site-header.theme-lime .compare-badge,
+    .site-header.theme-lime .btn-notify { background: #0b0b0b; color: var(--neon); }
+
+    .gnb-inner {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    .gnb-nav {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .gnb-nav a { transition: color 0.25s ease; }
+    .gnb-nav a:hover,
+    .gnb-nav a.is-active { color: var(--neon); font-weight: 700; }
+
+    .gnb-logo {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      justify-self: center;
+    }
+
+    .gnb-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-compare {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-compare:hover { border-color: var(--neon); }
+
+    .compare-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--neon);
+      color: var(--black-deep);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .btn-notify {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 3px;
+      background: var(--neon);
+      color: var(--black-deep);
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform 0.22s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-notify:hover { transform: translateY(-1px); }
+
+    /* ============================================================
+       1. [FROM V3] 상단 히어로 & 해무리 아크 + 순차 점선 궤도 + 스크롤 네온 상승 + 핵심구절 강조
+       ============================================================ */
+    .brand-hero-wrapper {
+      position: relative;
+      background: #0f0f0f;
+      overflow: hidden;
+    }
+
+    .hero-neon-rise {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: -18%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 98% 44% at 50% 60%, rgba(212, 255, 0, 0.78) 0%, rgba(138, 174, 16, 0.36) 44%, rgba(15, 15, 15, 0) 76%),
+        linear-gradient(180deg, rgba(15, 15, 15, 0) 0%, rgba(15, 15, 15, 0) 32%, rgba(92, 118, 12, 0.45) 48%, rgba(194, 236, 30, 0.96) 68%, #d8fa31 78%, #effc4c 84%, #effc4c 100%);
+      opacity: 0.36;
+      transform-origin: center bottom;
+      will-change: opacity, transform;
+    }
+
+    .hero-stage {
+      position: relative;
+      z-index: 2;
+      min-height: clamp(740px, 88vh, 1020px);
+      padding: clamp(220px, 21vw, 310px) 24px clamp(90px, 9vw, 140px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .halo-arc-svg {
+      position: absolute;
+      top: clamp(118px, 10.5vw, 165px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1160px, 92vw);
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 0 16px rgba(212, 255, 0, 0.25));
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+    }
+
+    .mask-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .mask-line-inner {
+      display: block;
+      will-change: transform, opacity;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5vw, 72px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: clamp(130px, 13.5vw, 215px);
+    }
+
+    .hero-pillar-label {
+      font-size: clamp(20px, 2.15vw, 30px);
+      font-weight: 800;
+      letter-spacing: 0.025em;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .hero-pillar-desc {
+      font-size: clamp(13px, 1.12vw, 15.5px);
+      line-height: 1.78;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .meaning-section {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: clamp(140px, 13.5vw, 215px) 24px clamp(135px, 12.5vw, 195px);
+      color: #0b0b0b;
+    }
+
+    .meaning-kicker {
+      font-size: clamp(18px, 1.8vw, 25px);
+      font-weight: 800;
+      letter-spacing: 0.025em;
+      margin-bottom: 24px;
+    }
+
+    .meaning-copy {
+      max-width: 960px;
+      margin: 0 auto;
+      font-size: clamp(15px, 1.45vw, 20px);
+      font-weight: 500;
+      line-height: 1.72;
+      letter-spacing: -0.02em;
+      color: rgba(10, 10, 10, 0.62);
+    }
+
+    .meaning-copy .meaning-soft {
+      transition: color 0.55s ease;
+    }
+
+    .meaning-copy.is-focused .meaning-soft {
+      color: rgba(10, 10, 10, 0.82);
+    }
+
+    .meaning-key-phrase {
+      position: relative;
+      display: inline;
+      font-weight: 900;
+      color: #000000;
+      background-image: linear-gradient(120deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.14) 100%);
+      background-repeat: no-repeat;
+      background-position: 0 92%;
+      background-size: 0% 34%;
+      padding: 0 3px;
+      transition: background-size 0.9s var(--ease-out-expo), text-shadow 0.6s ease;
+    }
+
+    .meaning-copy.is-focused .meaning-key-phrase {
+      background-size: 100% 34%;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.45);
+    }
+
+    /* ============================================================
+       2. [FROM V2] 운동 중 마주치는 네 가지 불편 (IntersectionObserver Stagger Reveal)
+       ============================================================ */
+    .inconveniences-section {
+      position: relative;
+      min-height: clamp(680px, 68vw, 960px);
+      display: flex;
+      align-items: center;
+      padding: clamp(120px, 12vw, 170px) 0 clamp(100px, 10vw, 150px);
+      background: #141311;
+      overflow: hidden;
+    }
+
+    .inconv-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.68);
+      z-index: 0;
+    }
+
+    .inconv-top-feather {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 155px;
+      background: linear-gradient(180deg, #effc4c 0%, rgba(239, 252, 76, 0.56) 24%, rgba(20, 19, 17, 0) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .inconv-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 75% 65% at 50% 54%, rgba(12, 12, 12, 0.42) 0%, rgba(12, 12, 12, 0.72) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .inconv-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .inconv-header {
+      text-align: center;
+      margin-bottom: clamp(56px, 6.5vw, 92px);
+    }
+
+    .inconv-eyebrow {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 14px;
+    }
+
+    .inconv-title {
+      font-size: clamp(28px, 3.3vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .inconv-sub {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .inconv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(42px, 5vw, 72px) clamp(36px, 6vw, 96px);
+    }
+
+    .inconv-item {
+      display: grid;
+      grid-template-columns: minmax(112px, auto) 1fr;
+      align-items: start;
+      gap: 18px;
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+      transition-delay: var(--stagger, 0s);
+    }
+
+    .inconv-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .inconv-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .inconv-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--neon);
+      color: #0b0b0b;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .inconv-ko {
+      font-size: clamp(19px, 1.9vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .inconv-en {
+      font-size: clamp(15px, 1.4vw, 18px);
+      font-weight: 700;
+      color: var(--neon);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .inconv-desc {
+      font-size: 14px;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* ============================================================
+       3. [FROM V2] 사용 경험 이미지 3개 (CSS Clip-path Mask Reveal 0.75s)
+       ============================================================ */
+    .principles-section {
+      background: #0f0f0f;
+      padding: clamp(104px, 11vw, 160px) 0 clamp(88px, 9vw, 130px);
+    }
+
+    .principles-lead {
+      text-align: center;
+      font-size: clamp(18px, 2vw, 25px);
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: clamp(44px, 5vw, 68px);
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2vw, 28px);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .principle-card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #141414;
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 0.75s var(--ease-out-expo);
+      transition-delay: var(--mask-delay, 0s);
+      will-change: clip-path;
+    }
+
+    .principle-card.is-revealed {
+      clip-path: inset(0% 0 0 0);
+    }
+
+    .principle-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.1);
+      transition: transform 0.85s var(--ease-out-expo);
+      transition-delay: var(--mask-delay, 0s);
+    }
+
+    .principle-card.is-revealed img {
+      transform: scale(1);
+    }
+
+    .principle-card.is-revealed:hover img {
+      transform: scale(1.04);
+      transition-delay: 0s;
+    }
+
+    /* ============================================================
+       4. [FROM V2] 01-04 번호 카드 (Scroll Progress 순차 활성화)
+       ============================================================ */
+    .rd-process-section {
+      background: #0f0f0f;
+      padding: clamp(80px, 8vw, 128px) 0 clamp(110px, 11vw, 165px);
+    }
+
+    .rd-header {
+      text-align: center;
+      margin-bottom: clamp(56px, 6vw, 88px);
+    }
+
+    .rd-header h2 {
+      font-size: clamp(22px, 2.4vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .rd-header p {
+      font-size: clamp(14px, 1.3vw, 17px);
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .rd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .rd-card {
+      position: relative;
+      min-height: 224px;
+      padding: 30px 26px 32px;
+      background: #0b0b0b;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      opacity: 0.42;
+      transform: translateY(18px);
+      transition:
+        opacity 0.55s var(--ease-out-expo),
+        transform 0.55s var(--ease-out-expo),
+        border-color 0.4s ease,
+        background 0.4s ease,
+        box-shadow 0.4s ease;
+    }
+
+    .rd-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--neon);
+      transition: width 0.55s var(--ease-out-expo);
+    }
+
+    .rd-card.is-entered {
+      transform: translateY(0);
+    }
+
+    .rd-card.is-active {
+      opacity: 1;
+      background: #131410;
+      border-color: rgba(212, 255, 0, 0.36);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .rd-card.is-active::before {
+      width: 100%;
+    }
+
+    .rd-step-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3vw, 42px);
+      line-height: 1;
+      color: rgba(212, 255, 0, 0.45);
+      margin-bottom: 30px;
+      transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    .rd-card.is-active .rd-step-num {
+      color: var(--neon);
+      text-shadow: 0 0 18px rgba(212, 255, 0, 0.38);
+    }
+
+    .rd-card-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .rd-card-desc {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* ============================================================
+       5. [FROM V2] NO PAUSE JUST MOTION — Smartwatch UI Keyframes (No Shake / No 3D)
+       ============================================================ */
+    .watch-section {
+      background: #0f0f0f;
+      padding: clamp(72px, 8vw, 130px) 0 clamp(92px, 10vw, 150px);
+      overflow: hidden;
+    }
+
+    .watch-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 64px);
+      max-width: 1480px;
+      margin: 0 auto;
+      padding-right: clamp(20px, 4vw, 56px);
+    }
+
+    .watch-media-wrap {
+      position: relative;
+      width: 100%;
+      container-type: inline-size;
+    }
+
+    .watch-media-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .watch-oled {
+      position: absolute;
+      left: 31.6%;
+      top: 29.2%;
+      width: 13.0%;
+      height: 32.2%;
+      border-radius: 19% / 14%;
+      background: #060705;
+      padding: 1.0cqw 1.0cqw 0.92cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      opacity: 0.14;
+      transition: opacity 0.45s ease;
+    }
+
+    .watch-oled::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .watch-section.is-lit .watch-oled {
+      opacity: 1;
+    }
+
+    .wo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1.02cqw;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .wo-paused {
+      color: var(--neon);
+      opacity: 0.45;
+    }
+
+    .wo-clock {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .wo-btns {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.35cqw;
+    }
+
+    .wo-circle {
+      width: 4.7cqw;
+      height: 4.7cqw;
+      border-radius: 50%;
+      border: 0.14cqw solid rgba(212, 255, 0, 0.55);
+      background: rgba(212, 255, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.45;
+    }
+
+    .wo-stop-sq {
+      width: 1.48cqw;
+      height: 1.48cqw;
+      border-radius: 0.2cqw;
+      background: var(--neon);
+    }
+
+    .wo-play-tri {
+      width: 0;
+      height: 0;
+      margin-left: 0.28cqw;
+      border-top: 0.9cqw solid transparent;
+      border-bottom: 0.9cqw solid transparent;
+      border-left: 1.48cqw solid var(--neon);
+    }
+
+    .wo-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.58cqw 0.3cqw;
+      text-align: center;
+    }
+
+    .wo-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.98cqw;
+      line-height: 0.96;
+      color: var(--neon);
+      opacity: 0.45;
+    }
+
+    .wo-lbl {
+      display: block;
+      margin-top: 0.2cqw;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.7cqw;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      white-space: nowrap;
+    }
+
+    @keyframes limeUiWake {
+      0% { opacity: 0.35; filter: brightness(0.7); transform: scale(0.96); }
+      45% { opacity: 1; filter: brightness(1.35) drop-shadow(0 0 8px rgba(212, 255, 0, 0.75)); transform: scale(1.06); }
+      100% { opacity: 1; filter: brightness(1); transform: scale(1); }
+    }
+
+    @keyframes limePlayRingPulse {
+      0% { opacity: 0.4; box-shadow: 0 0 0 rgba(212, 255, 0, 0); transform: scale(0.95); }
+      45% { opacity: 1; border-color: #e8ff4a; background: rgba(212, 255, 0, 0.22); box-shadow: 0 0 1.6cqw rgba(212, 255, 0, 0.85); transform: scale(1.08); }
+      100% { opacity: 1; border-color: var(--neon); background: rgba(212, 255, 0, 0.1); box-shadow: 0 0 0.7cqw rgba(212, 255, 0, 0.35); transform: scale(1); }
+    }
+
+    .watch-section.is-lit .wo-paused { animation: limeUiWake 0.85s var(--ease-out-expo) 0.12s forwards; }
+    .watch-section.is-lit .wo-circle-stop { animation: limeUiWake 0.9s var(--ease-out-expo) 0.28s forwards; }
+    .watch-section.is-lit .wo-circle-play { animation: limePlayRingPulse 1.05s var(--ease-out-expo) 0.48s forwards; }
+    .watch-section.is-lit .wo-m1 .wo-val { animation: limeUiWake 0.85s var(--ease-out-expo) 0.62s forwards; }
+    .watch-section.is-lit .wo-m2 .wo-val { animation: limeUiWake 0.85s var(--ease-out-expo) 0.74s forwards; }
+    .watch-section.is-lit .wo-m3 .wo-val { animation: limeUiWake 0.85s var(--ease-out-expo) 0.86s forwards; }
+    .watch-section.is-lit .wo-m4 .wo-val { animation: limeUiWake 0.85s var(--ease-out-expo) 0.98s forwards; }
+
+    .watch-copy {
+      padding-left: clamp(8px, 2vw, 24px);
+    }
+
+    .watch-headline {
+      font-family: var(--font-display);
+      font-size: clamp(54px, 6.2vw, 96px);
+      line-height: 0.94;
+      letter-spacing: -0.01em;
+      color: var(--neon);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .watch-ko-lead {
+      font-size: clamp(20px, 2vw, 26px);
+      font-weight: 700;
+      line-height: 1.48;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .watch-ko-desc {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 440px;
+    }
+
+    /* ============================================================
+       6. [FROM V2] 제품·패키지 쇼케이스 (Product Layer Reveal 0.7~1s)
+       ============================================================ */
+    .showcase-section {
+      position: relative;
+      background: #1a0f0a;
+      overflow: hidden;
+      padding: clamp(92px, 9.5vw, 150px) 0 clamp(92px, 9.5vw, 150px);
+    }
+
+    .showcase-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.65;
+    }
+
+    .showcase-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #0f0f0f 0%, rgba(15, 15, 15, 0.25) 18%, rgba(20, 12, 8, 0.22) 82%, rgba(20, 12, 8, 0.55) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .showcase-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px);
+    }
+
+    .pkg-layer {
+      display: grid;
+      grid-template-columns: 1.62fr 0.62fr 1.18fr 0.34fr 0.86fr 0.88fr;
+      align-items: end;
+      gap: clamp(10px, 1.5vw, 20px);
+      margin-bottom: clamp(54px, 6.5vw, 96px);
+    }
+
+    .pkg-item {
+      filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.55));
+      will-change: transform, opacity;
+    }
+
+    .pkg-item img { width: 100%; height: auto; }
+
+    .prod-layer {
+      display: grid;
+      grid-template-columns: 1.48fr 0.66fr 1.16fr 0.42fr 0.84fr 0.92fr;
+      align-items: end;
+      gap: clamp(10px, 1.5vw, 20px);
+    }
+
+    .prod-item {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.6));
+      will-change: transform, opacity;
+    }
+
+    .prod-item img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: clamp(170px, 23vw, 340px);
+      object-fit: contain;
+    }
+
+    .prod-item.is-19 img { max-height: clamp(135px, 18vw, 255px); }
+    .prod-item.is-18 img { max-height: clamp(110px, 13.5vw, 190px); }
+    .prod-item.is-01 img { max-height: clamp(130px, 16vw, 225px); }
+    .prod-item.is-02 img { max-height: clamp(185px, 24.5vw, 350px); }
+
+    /* ============================================================
+       7. [FROM V3] 지속 가능한 하드웨어 설계와 성분 기준 (소재별 맞춤 3종 모션)
+       ============================================================ */
+    .sustainability-section {
+      background: var(--white);
+      color: #0e0e0e;
+      padding: clamp(104px, 11vw, 168px) 0 clamp(88px, 9vw, 136px);
+    }
+
+    .sustain-heading {
+      font-size: clamp(32px, 3.8vw, 52px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: clamp(56px, 6.5vw, 88px);
+    }
+
+    .sustain-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(44px, 5vw, 76px);
+    }
+
+    .sustain-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .sustain-row h3 {
+      font-size: clamp(18px, 1.6vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      color: #0d0d0d;
+    }
+
+    .sustain-row p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(13, 13, 13, 0.76);
+    }
+
+    .sustain-img-frame {
+      position: relative;
+      overflow: hidden;
+      background: #f1f1f1;
+      border-radius: 2px;
+      will-change: clip-path, transform, opacity;
+    }
+
+    .sustain-img-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      will-change: transform, filter;
+    }
+
+    .sustain-ocean-img {
+      transform: scale(1.12);
+    }
+
+    /* ============================================================
+       8. [FROM V3] 온라인 CTA 박스 (스케일 오픈 + 라이트 스윕) & 오프라인 매장
+       ============================================================ */
+    .cta-banner-section {
+      background: var(--white);
+      padding: clamp(24px, 3vw, 48px) 0 clamp(92px, 10vw, 148px);
+    }
+
+    .cta-box {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #0f0f0f;
+      color: var(--white);
+      padding: clamp(56px, 6.5vw, 88px) clamp(24px, 4vw, 56px);
+      text-align: center;
+      will-change: transform, opacity;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(22px, 2.4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 32px;
+    }
+
+    .cta-btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cta {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border-radius: 2px;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-cta-primary {
+      background: var(--neon);
+      color: #0b0b0b;
+      border: 1px solid var(--neon);
+    }
+
+    .btn-cta-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 10%, rgba(255, 255, 255, 0.78) 50%, transparent 90%);
+      transform: skewX(-20deg);
+      transition: left 0.55s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .btn-cta-primary:hover::after { left: 165%; }
+    .btn-cta-primary:hover { transform: translateY(-2px); }
+
+    .btn-cta-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(212, 255, 0, 0.6);
+    }
+
+    .btn-cta-outline:hover {
+      background: var(--neon);
+      border-color: var(--neon);
+      color: #0b0b0b;
+      transform: translateY(-2px);
+    }
+
+    .store-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 92vh;
+      min-height: 520px;
+      overflow: hidden;
+      background: #101010;
+    }
+
+    .store-zoom-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.06);
+      will-change: transform;
+    }
+
+    .store-btn-wrap {
+      position: absolute;
+      right: clamp(28px, 6vw, 118px);
+      bottom: clamp(28px, 5vw, 68px);
+      z-index: 3;
+      will-change: transform, opacity;
+    }
+
+    .btn-store-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      background: rgba(15, 15, 15, 0.92);
+      color: var(--neon);
+      border: 1px solid rgba(212, 255, 0, 0.5);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-store-link .store-arrow {
+      display: inline-block;
+      transition: transform 0.28s var(--ease-out-expo);
+    }
+
+    .btn-store-link:hover {
+      background: var(--neon);
+      border-color: var(--neon);
+      color: #0b0b0b;
+      transform: translateY(-2px);
+    }
+
+    .btn-store-link:hover .store-arrow { transform: translateX(5px); }
+
+    /* ============================================================
+       9. [FROM V3] 엔딩 & 푸터 초대형 HALO 커튼 패럴랙스 피날레
+       ============================================================ */
+    .closing-section {
+      background: #0f0f0f;
+      padding: clamp(92px, 10vw, 140px) 0 clamp(68px, 7vw, 104px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .closing-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.58);
+      margin-bottom: 16px;
+    }
+
+    .closing-title {
+      font-family: var(--font-display);
+      font-size: clamp(54px, 7vw, 108px);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+
+    .site-footer {
+      background: #0f0f0f;
+      padding-top: clamp(48px, 6vw, 76px);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      padding-bottom: clamp(48px, 6vw, 80px);
+    }
+
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.44);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-col ul a:hover { color: var(--neon); }
+
+    .footer-brand-note {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .footer-disclaimer {
+      font-size: 12px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .mega-halo-mask {
+      width: 100%;
+      overflow: hidden;
+      padding: 0 clamp(14px, 2vw, 36px) clamp(24px, 3vw, 48px);
+      line-height: 0.84;
+      user-select: none;
+    }
+
+    .mega-halo-word {
+      display: flex;
+      justify-content: center;
+      gap: 0.03em;
+      font-family: var(--font-display);
+      font-size: clamp(140px, 41vw, 720px);
+      letter-spacing: -0.015em;
+      color: var(--neon);
+      transform: scaleX(1.12);
+      transform-origin: center;
+    }
+
+    .mega-halo-letter {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    /* ============================================================
+       MODALS
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: #141414;
+      border: 1px solid rgba(212, 255, 0, 0.34);
+      border-radius: 6px;
+      padding: 30px;
+      color: var(--white);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-head h3 { font-size: 19px; font-weight: 800; color: var(--neon); }
+    .modal-close { font-size: 22px; color: rgba(255, 255, 255, 0.6); }
+
+    .modal-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 22px;
+    }
+
+    .modal-info-list strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.46);
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 1024px) {
+      .rd-grid { grid-template-columns: repeat(2, 1fr); }
+      .watch-grid { grid-template-columns: 1fr; padding-right: 0; }
+      .watch-copy { padding: 0 clamp(20px, 4vw, 56px); }
+      .sustain-row { grid-template-columns: 1fr; gap: 18px; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .gnb-nav { display: none; }
+      .gnb-inner { grid-template-columns: auto 1fr; }
+      .gnb-logo { justify-self: start; }
+      .inconv-grid, .principles-grid, .rd-grid { grid-template-columns: 1fr; }
+      .pkg-layer, .prod-layer { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header theme-dark" id="siteHeader">
+    <div class="top-announcement">
+      <div class="top-announcement-inner">
+        <span>BUILT FOR YOUR NEXT MOVE.</span>
+        <span>HALO 첫 출시 · 얼리버드 15% 혜택</span>
+      </div>
+    </div>
+    <nav class="gnb" aria-label="Primary Navigation">
+      <div class="gnb-inner">
+        <div class="gnb-nav">
+          <a href="#top" class="is-active">브랜드</a>
+          <a href="./halo_main.html#core-gears">핵심 기어</a>
+          <a href="#rdProcess">기술·검증</a>
+          <a href="./halo_main.html#routine">루틴</a>
+          <a href="./halo_category.html">전체 기어</a>
+        </div>
+        <a href="./halo_main.html" class="gnb-logo">HALO</a>
+        <div class="gnb-actions">
+          <button type="button" class="btn-compare" onclick="alert('비교함에 담긴 기어가 아직 없습니다.')">
+            <span>비교함</span>
+            <span class="compare-badge">0</span>
+          </button>
+          <button type="button" class="btn-notify" id="openNotifyBtn">빠른 출시 알림 신청</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. [FROM V3] 상단 히어로 & 해무리 아크 + 순차 점선 궤도 + 스크롤 네온 상승 + 핵심구절 강조 -->
+    <div class="brand-hero-wrapper" id="heroGlowScope">
+      <div class="hero-neon-rise" id="heroNeonRise" aria-hidden="true"></div>
+
+      <section class="hero-stage" id="heroStage" data-header-theme="dark">
+        <svg class="halo-arc-svg" viewBox="0 0 1160 660" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="haloArcGradV4" x1="118" y1="595" x2="865" y2="130" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#d4ff00" stop-opacity="0.1" />
+              <stop offset="35%" stop-color="#f1ff9d" stop-opacity="0.92" />
+              <stop offset="82%" stop-color="#d4ff00" stop-opacity="1" />
+              <stop offset="100%" stop-color="#d4ff00" stop-opacity="0.98" />
+            </linearGradient>
+          </defs>
+          <path id="heroArcSolid" d="M 118 595 A 485 485 0 0 1 865 130" stroke="url(#haloArcGradV4)" stroke-width="6.5" stroke-linecap="round" />
+          <g id="heroOrbitDots"></g>
+        </svg>
+
+        <div class="hero-inner">
+          <h1 class="hero-title">
+            <span class="mask-line"><span class="mask-line-inner hero-line">운동의 흐름을 이어주는</span></span>
+            <span class="mask-line"><span class="mask-line-inner hero-line">노터치 선케어 기어를 설계합니다</span></span>
+          </h1>
+
+          <div id="heroNoTouch">
+            <div class="hero-pillar-label">NO-TOUCH SUNCARE GEAR</div>
+            <p class="hero-pillar-desc">
+              운동의 흐름을 끊던 기존 선케어의 사용 방식을 다시 설계했습니다<br />
+              한 손으로 분리하고, 손에 묻히지 않고 도포하며, 다시 움직일 수 있도록
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="meaning-section" id="meaningSection" data-header-theme="lime">
+        <div class="meaning-kicker" id="meaningKicker">THE MEANING OF HALO · 해무리</div>
+        <p class="meaning-copy" id="meaningCopy">
+          <span class="meaning-soft">HALO는 강한 빛 둘레에 생기는 해무리에서 이름을 담아</span><br />
+          <span class="meaning-soft">움직이는 동안에도 몸 가까이에서 이어지는 </span><span class="meaning-key-phrase">보호의 고리를 기어의 형태로 설계</span><span class="meaning-soft">합니다</span>
+        </p>
+      </section>
+    </div>
+
+    <!-- 2. [FROM V2] 운동 중 마주치는 네 가지 불편 (Stagger Reveal) -->
+    <section class="inconveniences-section" id="inconveniences" data-header-theme="dark">
+      <img src="./halo_brand_v2_assets/inconv_bg_clean.jpg" alt="야외 트랙을 달리는 러너" class="inconv-bg-img" />
+      <div class="inconv-top-feather" aria-hidden="true"></div>
+      <div class="inconv-scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="inconv-inner">
+          <div class="inconv-header">
+            <div class="inconv-eyebrow">INCONVENIENCES IN ACTION</div>
+            <h2 class="inconv-title">운동 중 마주치는 네 가지 불편</h2>
+            <p class="inconv-sub">야외 스포츠 환경에서 선케어를 사용할 때 자연스럽게 겪게 되는 불편을 정리했습니다</p>
+          </div>
+
+          <div class="inconv-grid" id="inconvGrid">
+            <div class="inconv-item" style="--stagger: 0s;">
+              <div class="inconv-left">
+                <span class="inconv-badge">1</span>
+                <span class="inconv-ko">멈춤</span>
+              </div>
+              <div>
+                <div class="inconv-en">Flow Stop</div>
+                <p class="inconv-desc">다시 바르기 위해<br />운동 흐름을 끊어야 하는 불편</p>
+              </div>
+            </div>
+
+            <div class="inconv-item" style="--stagger: 0.13s;">
+              <div class="inconv-left">
+                <span class="inconv-badge">2</span>
+                <span class="inconv-ko">눈시림</span>
+              </div>
+              <div>
+                <div class="inconv-en">Eye Irritation</div>
+                <p class="inconv-desc">땀과 제품이 섞여<br />눈가로 흐를 수 있는 불편</p>
+              </div>
+            </div>
+
+            <div class="inconv-item" style="--stagger: 0.26s;">
+              <div class="inconv-left">
+                <span class="inconv-badge">3</span>
+                <span class="inconv-ko">손오염</span>
+              </div>
+              <div>
+                <div class="inconv-en">Hand Contamination</div>
+                <p class="inconv-desc">크림이 묻은 손으로<br />장비를 다시 잡아야 하는 불편</p>
+              </div>
+            </div>
+
+            <div class="inconv-item" style="--stagger: 0.39s;">
+              <div class="inconv-left">
+                <span class="inconv-badge">4</span>
+                <span class="inconv-ko">지속력 저하</span>
+              </div>
+              <div>
+                <div class="inconv-en">Short Durability</div>
+                <p class="inconv-desc">물과 땀과 마찰이 반복되는 환경에서<br />다시 바를 시점을 놓치기 쉬운 불편</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. [FROM V2] 사용 경험 이미지 3개 (CSS Clip-path Mask Reveal) -->
+    <section class="principles-section" id="principles" data-header-theme="dark">
+      <div class="container">
+        <p class="principles-lead">
+          복잡한 사양표 대신, 사용자가 겪는 문제와<br />
+          HALO가 무엇을 중요하게 설계하는지에 집중했습니다
+        </p>
+
+        <div class="principles-grid" id="principlesGrid">
+          <div class="principle-card" style="--mask-delay: 0s;">
+            <img src="./halo_brand_v1_assets/principle_01.jpg" alt="손 접촉을 줄이는 구조" />
+          </div>
+          <div class="principle-card" style="--mask-delay: 0.16s;">
+            <img src="./halo_brand_v1_assets/principle_02.jpg" alt="피부 열감을 낮추는 쿨링" />
+          </div>
+          <div class="principle-card" style="--mask-delay: 0.32s;">
+            <img src="./halo_brand_v1_assets/principle_03.jpg" alt="땀·물·마찰을 고려한 지속력" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. [FROM V2] 01-04 번호 카드 (Scroll Progress 순차 활성화) -->
+    <section class="rd-process-section" id="rdProcess" data-header-theme="dark">
+      <div class="container">
+        <div class="rd-header">
+          <h2>설계 원칙을 실전 기어로 확인하기 위한 4단계 연구 과정</h2>
+          <p>세 가지 하드웨어 원칙을 실전 기어로 구현하기 위한 4단계 연구 및 검증 계획입니다</p>
+        </div>
+
+        <div class="rd-grid" id="rdGrid">
+          <article class="rd-card" data-rd-idx="0">
+            <span class="rd-step-num">01</span>
+            <h3 class="rd-card-title">문제발견</h3>
+            <p class="rd-card-desc">운동 중 선케어 사용의 불편과<br />요구 조건을 찾는 단계입니다</p>
+          </article>
+
+          <article class="rd-card" data-rd-idx="1">
+            <span class="rd-step-num">02</span>
+            <h3 class="rd-card-title">구조 설계</h3>
+            <p class="rd-card-desc">카라비너, 롤러 헤드와 리필<br />구조를 반복 설계하는 단계입니다</p>
+          </article>
+
+          <article class="rd-card" data-rd-idx="2">
+            <span class="rd-step-num">03</span>
+            <h3 class="rd-card-title">시험 계획</h3>
+            <p class="rd-card-desc">열기·땀·물·마찰 환경에서<br />성능을 확인하는 단계입니다</p>
+          </article>
+
+          <article class="rd-card" data-rd-idx="3">
+            <span class="rd-step-num">04</span>
+            <h3 class="rd-card-title">안전 기준 확인</h3>
+            <p class="rd-card-desc">안자극, 비건 기준과 해양<br />성분 원칙을 확인하는 단계입니다</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. [FROM V2] NO PAUSE JUST MOTION (Smartwatch UI Keyframes — 시계 고정, 기존 UI 점등 후 카피 등장) -->
+    <section class="watch-section" id="watchSection" data-header-theme="dark">
+      <div class="watch-grid">
+        <div class="watch-media-wrap">
+          <img src="./halo_brand_v2_assets/watch_black_final.jpg" alt="운동 중 일시정지 상태의 스마트워치" />
+          <div class="watch-oled" aria-hidden="true">
+            <div class="wo-top">
+              <span class="wo-paused">Paused</span>
+              <span class="wo-clock">09:41</span>
+            </div>
+            <div class="wo-btns">
+              <div class="wo-circle wo-circle-stop"><span class="wo-stop-sq"></span></div>
+              <div class="wo-circle wo-circle-play"><span class="wo-play-tri"></span></div>
+            </div>
+            <div class="wo-metrics">
+              <div class="wo-m1"><span class="wo-val">6.39</span><span class="wo-lbl">KILOMETERS</span></div>
+              <div class="wo-m2"><span class="wo-val">5'28"</span><span class="wo-lbl">AVG. PACE</span></div>
+              <div class="wo-m3"><span class="wo-val">34.59</span><span class="wo-lbl">Duration</span></div>
+              <div class="wo-m4"><span class="wo-val">134</span><span class="wo-lbl">Heart Rate</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="watch-copy">
+          <h2 class="watch-headline">
+            <span class="mask-line"><span class="mask-line-inner watch-typo-line">NO PAUSE</span></span>
+            <span class="mask-line"><span class="mask-line-inner watch-typo-line">JUST MOTION</span></span>
+          </h2>
+          <p class="watch-ko-lead watch-sub-reveal">
+            선케어 때문에<br />
+            당신의 페이스를 멈추지 않도록
+          </p>
+          <p class="watch-ko-desc watch-sub-reveal">
+            HALO는 선케어에 필요한 불필요한 동작을 줄이고,<br />
+            움직임에 자연스럽게 이어지는 사용 경험을 설계합니다
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. [FROM V2] 제품·패키지 쇼케이스 (Product Layer Reveal) -->
+    <section class="showcase-section" id="showcase" data-header-theme="dark">
+      <img src="./halo_v1_assets/your_sport_banner_clean.jpg" alt="육상 트랙 배경" class="showcase-bg" />
+      <div class="showcase-inner">
+        <div class="pkg-layer" id="pkgLayer">
+          <div class="pkg-item"><img src="./halo_v1_assets/pkg_17_mask.jpg" alt="HALO 17 마스크 패키지" /></div>
+          <div class="pkg-item"><img src="./halo_v1_assets/pkg_19_spray.jpg" alt="HALO 19 스프레이 패키지" /></div>
+          <div class="pkg-item"><img src="./halo_v1_assets/pkg_11_cushion.jpg" alt="HALO 11 쿠션 패키지" /></div>
+          <div class="pkg-item"><img src="./halo_v1_assets/pkg_18_lip.jpg" alt="HALO 18 립밤 패키지" /></div>
+          <div class="pkg-item"><img src="./halo_v1_assets/pkg_01_stick.jpg" alt="HALO 01 선스틱 패키지" /></div>
+          <div class="pkg-item"><img src="./halo_v1_assets/pkg_02_mist.jpg" alt="HALO 02 질소 미스트 패키지" /></div>
+        </div>
+
+        <div class="prod-layer" id="prodLayer">
+          <div class="prod-item is-17"><img src="./halo_v1_assets/gear_17_mask.png" alt="HALO 17 마스크 본품" /></div>
+          <div class="prod-item is-19"><img src="./halo_brand_v2_assets/gear_19_spray.png" alt="HALO 19 스프레이 본품" /></div>
+          <div class="prod-item is-empty" aria-hidden="true"></div>
+          <div class="prod-item is-18"><img src="./halo_v1_assets/gear_18_lip.png" alt="HALO 18 립밤 본품" /></div>
+          <div class="prod-item is-01"><img src="./halo_v1_assets/gear_01_stick.png" alt="HALO 01 선스틱 본품" /></div>
+          <div class="prod-item is-02"><img src="./halo_v1_assets/gear_02_mist.png" alt="HALO 02 질소 미스트 본품" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. [FROM V3] 지속 가능한 하드웨어 설계와 성분 기준 (소재별 맞춤 3종 모션) -->
+    <section class="sustainability-section" id="sustainability" data-header-theme="light">
+      <div class="container">
+        <h2 class="sustain-heading">
+          지속 가능한 하드웨어 설계와<br />
+          성분 기준
+        </h2>
+
+        <div class="sustain-list">
+          <article class="sustain-row" id="sustainRow1">
+            <h3 class="sustain-text">알루미늄 외장과 교체형 리필 구조</h3>
+            <p class="sustain-text">외부 충격과 낙하를 방어하는 하우징 프레임 및 카라비너 래치 부품에 AL6061 합금 적용을 목표로 한 구조 설계안입니다</p>
+            <div class="sustain-img-frame" id="sustainScanFrame">
+              <img src="./halo_brand_v1_assets/sustain_01.jpg" alt="AL6061 알루미늄 외장과 교체형 리필 분해도" />
+            </div>
+          </article>
+
+          <article class="sustain-row" id="sustainRow2">
+            <h3 class="sustain-text">일회용 플라스틱 감축 리필 시스템</h3>
+            <p class="sustain-text">다 쓴 뒤 제품 전체를 통째로 버리지 않고, 내부의 포뮬러 카트리지 코어만 교체하여 사용하는 지속 가능한 기어 방식을 추구합니다</p>
+            <div class="sustain-img-frame">
+              <img src="./halo_brand_v1_assets/sustain_02.jpg" alt="포뮬러 카트리지 코어 정밀 교체 과정" id="sustainFocusImg" />
+            </div>
+          </article>
+
+          <article class="sustain-row" id="sustainRow3">
+            <h3 class="sustain-text">옥시벤존·옥티녹세이트 배제 포뮬러</h3>
+            <p class="sustain-text">하와이와 팔라우 등 해양 보호구역 법적 기준을 고려하여 산호초 백화를 유발하는 유기 자외선 차단 성분을 배제하고 성분 배제 원칙을 고려한 포뮬러 설계안</p>
+            <div class="sustain-img-frame">
+              <img src="./halo_brand_v1_assets/sustain_03.jpg" alt="해양 생태계 보호 리프세이프 바다" class="sustain-ocean-img" id="sustainOceanImg" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8a. [FROM V3] 온라인 카탈로그 블랙 CTA 박스 -->
+    <section class="cta-banner-section" id="ctaBanner" data-header-theme="light">
+      <div class="container">
+        <div class="cta-box" id="ctaBox">
+          <h2>운동의 흐름을 멈추지 않는 HALO 기어 시스템을 경험해 보세요</h2>
+          <p>5대 환경에 특화된 16종 전체 기어 카탈로그를 탐색하거나, 공식 출시 소식 알림을 받아보실 수 있습니다</p>
+          <div class="cta-btn-group">
+            <a href="./halo_category.html" class="btn-cta btn-cta-primary">16종 전체 기어 카탈로그 탐색 →</a>
+            <button type="button" class="btn-cta btn-cta-outline" id="openNotifyBtn2">얼리버드 알림 확인 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8b. [FROM V3] 오프라인 매장 배너 -->
+    <section class="store-section" id="storeSection" data-header-theme="dark">
+      <img src="./halo_brand_v1_assets/store_clean.jpg" alt="HALO 오프라인 플래그십 스토어 전경" class="store-zoom-img" id="storeZoomImg" />
+      <div class="store-btn-wrap" id="storeBtnWrap">
+        <button type="button" class="btn-store-link" id="openStoreModalBtn">
+          <span>매장 위치 바로 보기</span>
+          <span class="store-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 9. [FROM V3] 엔딩 & 푸터 초대형 HALO 커튼 피날레 -->
+    <section class="closing-section" id="closingSection" data-header-theme="dark">
+      <div class="container">
+        <div class="closing-eyebrow">READY WHEN YOU ARE</div>
+        <h2 class="closing-title">
+          <span class="mask-line"><span class="mask-line-inner closing-line">NEVER STOP</span></span>
+          <span class="mask-line"><span class="mask-line-inner closing-line">THE MOTION</span></span>
+        </h2>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter" data-header-theme="dark">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>EXPLORE</h4>
+          <ul>
+            <li><a href="#top">브랜드 이야기</a></li>
+            <li><a href="./halo_category.html">16종 전체 기어</a></li>
+            <li><a href="#rdProcess">기술 · 검증</a></li>
+            <li><a href="./halo_main.html#routine">운동 전·중·후 루틴</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>COLLECTIONS</h4>
+          <ul>
+            <li><a href="./halo_main.html#findField">시티 러닝 &amp; 마라톤</a></li>
+            <li><a href="./halo_main.html#findField">트레일 하이킹 &amp; 클라이밍</a></li>
+            <li><a href="./halo_main.html#findField">서핑 &amp; 수상 액티브</a></li>
+            <li><a href="./halo_main.html#findField">테니스 &amp; 골프 라운딩</a></li>
+            <li><a href="./halo_main.html#findField">피트니스 &amp; 크로스핏</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>GEAR SUPPORT</h4>
+          <ul>
+            <li><a href="./halo_main.html#core-gears">전체 스펙 비교</a></li>
+            <li><a href="#" id="footerNotifyLink">출시 알림 신청</a></li>
+            <li><a href="#storeSection">브랜드 · 고객지원 정보 +</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>HALO KINETIC GEAR LAB</h4>
+          <div class="footer-brand-note">NO-TOUCH COOLING<br />SUNCARE GEAR</div>
+          <p class="footer-disclaimer">
+            제품·수치·임상·사용자 데이터는<br />
+            포트폴리오 설계를 위한 가상 정보입니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mega-halo-mask" id="megaHaloMask" aria-label="HALO">
+      <div class="mega-halo-word">
+        <span class="mega-halo-letter">H</span>
+        <span class="mega-halo-letter">A</span>
+        <span class="mega-halo-letter">L</span>
+        <span class="mega-halo-letter">O</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="storeModal" role="dialog" aria-modal="true" aria-labelledby="storeModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="storeModalTitle">HALO FLAGSHIP STORE</h3>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-info-list">
+        <div>
+          <strong>LOCATION</strong>
+          서울특별시 성동구 연무장길 42, 1F HALO 플래그십 스토어
+        </div>
+        <div>
+          <strong>HOURS</strong>
+          매일 11:00 – 20:00 (연중무휴)
+        </div>
+        <div>
+          <strong>EXPERIENCE</strong>
+          노터치 쿨링 선케어 기어 체험 · AL6061 카라비너 시착 · 리필 스테이션
+        </div>
+      </div>
+      <button type="button" class="btn-cta btn-cta-primary" style="width:100%; justify-content:center;" data-close-modal>확인</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="notifyModal" role="dialog" aria-modal="true" aria-labelledby="notifyModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="notifyModalTitle">EARLY BIRD 15% 알림 신청</h3>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <p style="font-size:14px; color:rgba(255,255,255,0.72); margin-bottom:18px; line-height:1.6;">
+        HALO 공식 출시 소식과 얼리버드 15% 혜택을 가장 먼저 받아보세요.
+      </p>
+      <form id="notifyForm">
+        <input type="email" required placeholder="이메일 주소를 입력하세요 (예: runner@halo.kr)" style="width:100%; padding:12px 14px; border-radius:3px; border:1px solid rgba(255,255,255,0.22); background:#0a0a0a; color:#fff; font-size:14px; margin-bottom:14px;" />
+        <button type="submit" class="btn-cta btn-cta-primary" style="width:100%; justify-content:center;">알림 신청 완료</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+    (function () {
+      /* ============================================================
+         MODALS & ADAPTIVE HEADER
+         ============================================================ */
+      const storeModal = document.getElementById('storeModal');
+      const notifyModal = document.getElementById('notifyModal');
+      const openModal = (el) => el && el.classList.add('is-open');
+      const closeAll = () => {
+        storeModal?.classList.remove('is-open');
+        notifyModal?.classList.remove('is-open');
+      };
+
+      document.getElementById('openStoreModalBtn')?.addEventListener('click', () => openModal(storeModal));
+      document.getElementById('openNotifyBtn')?.addEventListener('click', () => openModal(notifyModal));
+      document.getElementById('openNotifyBtn2')?.addEventListener('click', () => openModal(notifyModal));
+      document.getElementById('footerNotifyLink')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal(notifyModal);
+      });
+      document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', closeAll));
+      [storeModal, notifyModal].forEach((m) => m?.addEventListener('click', (e) => { if (e.target === m) closeAll(); }));
+      document.getElementById('notifyForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('얼리버드 15% 출시 알림 신청이 완료되었습니다.');
+        e.target.reset();
+        closeAll();
+      });
+
+      const header = document.getElementById('siteHeader');
+      const themedSections = Array.from(document.querySelectorAll('[data-header-theme]'));
+      const updateHeader = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+        const probeY = 52;
+        let theme = 'dark';
+        for (const sec of themedSections) {
+          const r = sec.getBoundingClientRect();
+          if (r.top <= probeY && r.bottom > probeY) {
+            theme = sec.dataset.headerTheme || 'dark';
+            break;
+          }
+        }
+        header.classList.remove('theme-dark', 'theme-light', 'theme-lime');
+        header.classList.add(`theme-${theme}`);
+      };
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      window.addEventListener('resize', updateHeader, { passive: true });
+      updateHeader();
+
+      /* [FROM V3] Populate 19 sequential orbit dots on Hero Arc */
+      const orbitDotsGroup = document.getElementById('heroOrbitDots');
+      const dotCount = 19;
+      const cx = 580, cy = 540, radius = 485;
+      const startDeg = -51, endDeg = 10;
+      const orbitDotEls = [];
+      if (orbitDotsGroup) {
+        for (let i = 0; i < dotCount; i++) {
+          const deg = startDeg + ((endDeg - startDeg) * i) / (dotCount - 1);
+          const rad = (deg * Math.PI) / 180;
+          const x = cx + radius * Math.cos(rad);
+          const y = cy + radius * Math.sin(rad);
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('cx', x.toFixed(1));
+          dot.setAttribute('cy', y.toFixed(1));
+          dot.setAttribute('r', '1.8');
+          dot.setAttribute('fill', '#d4ff00');
+          dot.setAttribute('opacity', '0');
+          orbitDotsGroup.appendChild(dot);
+          orbitDotEls.push(dot);
+        }
+      }
+
+      /* ============================================================
+         2 & 3. [FROM V2] INTERSECTION OBSERVER — 문제점 4가지 Stagger & 이미지 3개 Clip-path Mask
+         ============================================================ */
+      const inconvItems = document.querySelectorAll('#inconvGrid .inconv-item');
+      const principleCards = document.querySelectorAll('#principlesGrid .principle-card');
+
+      if ('IntersectionObserver' in window) {
+        const inconvIO = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              inconvItems.forEach((el) => el.classList.add('is-visible'));
+              obs.disconnect();
+            }
+          });
+        }, { threshold: 0.22 });
+        const inconvGrid = document.getElementById('inconvGrid');
+        if (inconvGrid) inconvIO.observe(inconvGrid);
+
+        const prinIO = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              principleCards.forEach((el) => el.classList.add('is-revealed'));
+              obs.disconnect();
+            }
+          });
+        }, { threshold: 0.2 });
+        const prinGrid = document.getElementById('principlesGrid');
+        if (prinGrid) prinIO.observe(prinGrid);
+      } else {
+        inconvItems.forEach((el) => el.classList.add('is-visible'));
+        principleCards.forEach((el) => el.classList.add('is-revealed'));
+      }
+
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+        document.getElementById('meaningCopy')?.classList.add('is-focused');
+        document.getElementById('watchSection')?.classList.add('is-lit');
+        document.querySelectorAll('#rdGrid .rd-card').forEach((c) => c.classList.add('is-entered', 'is-active'));
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      /* ============================================================
+         1. [FROM V3] HERO ARCH DRAWING + SEQUENTIAL ORBIT DOTS + NEON RISE + MEANING KEY PHRASE
+         ============================================================ */
+      const arcSolid = document.getElementById('heroArcSolid');
+      const arcLen = arcSolid ? arcSolid.getTotalLength() : 1200;
+      if (arcSolid) gsap.set(arcSolid, { strokeDasharray: arcLen, strokeDashoffset: arcLen });
+      gsap.set('.hero-line', { yPercent: 112, opacity: 0 });
+      gsap.set('#heroNoTouch', { y: 20, opacity: 0 });
+
+      const heroTl = gsap.timeline({ delay: 0.04 });
+      heroTl
+        .to(arcSolid, { strokeDashoffset: 0, duration: 0.95, ease: 'power3.out' })
+        .to(orbitDotEls, {
+          opacity: (i) => Math.max(0.18, 0.78 - i * 0.03),
+          duration: 0.18,
+          stagger: 0.025,
+          ease: 'power2.out'
+        }, '-=0.25')
+        .to('.hero-line', {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.72,
+          stagger: 0.22,
+          ease: 'expo.out'
+        }, '-=0.52')
+        .to('#heroNoTouch', { y: 0, opacity: 1, duration: 0.68, ease: 'power3.out' }, '-=0.24');
+
+      gsap.fromTo(
+        '#heroNeonRise',
+        { opacity: 0.36, yPercent: 12, scaleY: 0.9, transformOrigin: 'center bottom' },
+        {
+          opacity: 1,
+          yPercent: 0,
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#heroGlowScope',
+            start: 'top top',
+            end: 'bottom 80%',
+            scrub: 0.55
+          }
+        }
+      );
+
+      ScrollTrigger.create({
+        trigger: '#meaningSection',
+        start: 'top 68%',
+        once: true,
+        onEnter: () => {
+          document.getElementById('meaningCopy')?.classList.add('is-focused');
+          gsap.from('#meaningKicker', { y: 20, opacity: 0, duration: 0.7, ease: 'power3.out' });
+        }
+      });
+
+      /* ============================================================
+         4. [FROM V2] 01-04 번호 카드 — Scroll Progress 순차 활성화
+         ============================================================ */
+      const rdCards = Array.from(document.querySelectorAll('#rdGrid .rd-card'));
+      ScrollTrigger.create({
+        trigger: '#rdGrid',
+        start: 'top 84%',
+        once: true,
+        onEnter: () => {
+          rdCards.forEach((card, i) => {
+            setTimeout(() => card.classList.add('is-entered'), i * 120);
+          });
+        }
+      });
+
+      ScrollTrigger.create({
+        trigger: '#rdGrid',
+        start: 'top 88%',
+        end: 'bottom 58%',
+        scrub: true,
+        onUpdate: (self) => {
+          const activeCount = Math.min(rdCards.length, Math.max(1, Math.ceil(self.progress * rdCards.length)));
+          rdCards.forEach((card, i) => {
+            card.classList.toggle('is-active', i < activeCount);
+          });
+        }
+      });
+
+      /* ============================================================
+         5. [FROM V2] NO PAUSE JUST MOTION — Smartwatch UI Keyframes (시계 고정)
+         ============================================================ */
+      const watchSection = document.getElementById('watchSection');
+      gsap.set('.watch-typo-line', { yPercent: 112, opacity: 0 });
+      gsap.set('.watch-sub-reveal', { y: 20, opacity: 0 });
+
+      ScrollTrigger.create({
+        trigger: '#watchSection',
+        start: 'top 74%',
+        once: true,
+        onEnter: () => {
+          watchSection.classList.add('is-lit');
+          const wTl = gsap.timeline({ delay: 0.55 });
+          wTl
+            .to('.watch-typo-line', {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.16,
+              ease: 'expo.out'
+            })
+            .to('.watch-sub-reveal', {
+              y: 0,
+              opacity: 1,
+              duration: 0.68,
+              stagger: 0.12,
+              ease: 'power3.out'
+            }, '-=0.35');
+        }
+      });
+
+      /* ============================================================
+         6. [FROM V2] 제품·패키지 쇼케이스 — Product Layer Reveal
+         ============================================================ */
+      const showcaseTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#showcase',
+          start: 'top 74%',
+          once: true
+        }
+      });
+      showcaseTl
+        .from('#pkgLayer .pkg-item', {
+          y: 34,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.08,
+          ease: 'power3.out'
+        })
+        .from('#prodLayer .prod-item:not(.is-empty)', {
+          y: 42,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.09,
+          ease: 'power3.out'
+        }, '-=0.45');
+
+      /* ============================================================
+         7. [FROM V3] 지속 가능한 하드웨어 설계와 성분 기준 (소재별 맞춤 3종 모션)
+         ============================================================ */
+      const r1Tl = gsap.timeline({ scrollTrigger: { trigger: '#sustainRow1', start: 'top 78%', once: true } });
+      r1Tl
+        .from('#sustainRow1 .sustain-text', { y: 22, opacity: 0, duration: 0.68, stagger: 0.1, ease: 'power3.out' })
+        .fromTo('#sustainScanFrame', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.9, ease: 'expo.out' }, '-=0.45');
+
+      const r2Tl = gsap.timeline({ scrollTrigger: { trigger: '#sustainRow2', start: 'top 78%', once: true } });
+      r2Tl
+        .from('#sustainRow2 .sustain-text', { y: 22, opacity: 0, duration: 0.68, stagger: 0.1, ease: 'power3.out' })
+        .fromTo(
+          '#sustainFocusImg',
+          { filter: 'blur(11px)', scale: 1.06, opacity: 0.5 },
+          { filter: 'blur(0px)', scale: 1.0, opacity: 1, duration: 0.95, ease: 'power3.out' },
+          '-=0.45'
+        );
+
+      gsap.from('#sustainRow3 .sustain-text', {
+        y: 22,
+        opacity: 0,
+        duration: 0.68,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#sustainRow3', start: 'top 78%', once: true }
+      });
+      gsap.fromTo(
+        '#sustainOceanImg',
+        { y: -18, x: -8 },
+        {
+          y: 18,
+          x: 8,
+          ease: 'none',
+          scrollTrigger: { trigger: '#sustainRow3', start: 'top bottom', end: 'bottom top', scrub: true }
+        }
+      );
+
+      /* ============================================================
+         8. [FROM V3] 블랙 CTA 박스 스케일 오픈 & 매장 배너 시네마틱 줌 + 버튼 상승
+         ============================================================ */
+      gsap.from('#ctaBox', {
+        scale: 0.94,
+        y: 24,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '#ctaBox', start: 'top 82%', once: true }
+      });
+
+      gsap.fromTo(
+        '#storeZoomImg',
+        { scale: 1.06 },
+        {
+          scale: 1.0,
+          ease: 'none',
+          scrollTrigger: { trigger: '#storeSection', start: 'top bottom', end: 'bottom top', scrub: 0.65 }
+        }
+      );
+
+      gsap.from('#storeBtnWrap', {
+        y: 24,
+        opacity: 0,
+        duration: 0.72,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#storeSection', start: 'top 62%', once: true }
+      });
+
+      /* ============================================================
+         9. [FROM V3] 엔딩 & 푸터 초대형 HALO 커튼 패럴랙스 피날레
+         ============================================================ */
+      gsap.from('#closingSection .closing-line', {
+        yPercent: 112,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '#closingSection', start: 'top 80%', once: true }
+      });
+
+      gsap.from('#megaHaloMask .mega-halo-letter', {
+        yPercent: 85,
+        opacity: 0.15,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#megaHaloMask',
+          start: 'top 96%',
+          end: 'bottom 95%',
+          scrub: 0.7
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

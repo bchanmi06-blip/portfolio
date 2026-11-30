@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALO — Interactive Web Showcase</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Impact,sans-serif' font-size='34' fill='%23d4ff00'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --neon: #d4ff00;
+      --bg: #0c0c0c;
+      --card: #151515;
+      --line: rgba(255, 255, 255, 0.12);
+      --white: #ffffff;
+      --muted: rgba(255, 255, 255, 0.64);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Noto Sans KR', -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0 24px 48px;
+      word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+    .top-bar {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Anton', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.05em;
+    }
+    .brand-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 9px;
+      background: var(--neon);
+      color: #0b0b0b;
+      border-radius: 2px;
+    }
+    .back-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .back-link:hover { border-color: var(--neon); color: var(--neon); }
+    main {
+      width: 100%;
+      max-width: 1120px;
+      margin: clamp(40px, 6vw, 72px) auto;
+    }
+    .eyebrow {
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--neon);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: clamp(32px, 4vw, 52px);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon);
+      background: #1a1b14;
+    }
+    .card-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--neon);
+      margin-bottom: 8px;
+    }
+    .card h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--white);
+    }
+    .card:hover .card-cta { color: var(--neon); }
+    footer {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.42);
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <span>HALO</span>
+      <span class="brand-tag">WEB ARCHIVE</span>
+    </div>
+    <a href="./index.html" class="back-link">← Portfolio 메인으로</a>
+  </header>
+
+  <main>
+    <div class="eyebrow">NO-TOUCH COOLING SUNCARE &amp; ACTIVE BEAUTY GEAR</div>
+    <h1>HALO INTERACTIVE<br />WEB PROTOTYPE</h1>
+    <p class="lead">운동의 흐름을 멈추지 않는 노터치 선케어 기어 HALO의 전체 웹 프로토타입입니다. 아래 카드를 클릭해 각 페이지를 바로 확인하실 수 있습니다.</p>
+
+    <div class="grid">
+      <a href="./halo_main.html" class="card">
+        <div>
+          <div class="card-num">01 · MAIN PAGE</div>
+          <h2>HALO 메인 페이지</h2>
+          <p>스크롤 연동 하드웨어 분해도, 1x 레이더 지표 스윕, Before/After 드래그 비교 슬라이더 및 3D 코어 기어 인터랙션을 구현한 브랜드 메인 페이지입니다.</p>
+        </div>
+        <div class="card-cta">
+          <span>메인 페이지 열기</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <a href="./halo_brand.html" class="card">
+        <div>
+          <div class="card-num">02 · BRAND STORY</div>
+          <h2>HALO 브랜드 소개</h2>
+          <p>해무리 네온 아크 드로잉, 4단계 연구 과정 순차 점등, 스마트워치 OLED UI 키프레임, 지속 가능한 소재별 모션이 적용된 브랜드 스토리 페이지입니다.</p>
+        </div>
+        <div class="card-cta">
+          <span>브랜드 소개 열기</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <a href="./halo_category.html" class="card">
+        <div>
+          <div class="card-num">03 · CATALOG (DESKTOP)</div>
+          <h2>HALO 카테고리 기어 (PC)</h2>
+          <p>HALO 19종 전체 라인업 실시간 다중 필터(스포츠·단계·제형·기능), 정렬, 상세 스펙 모달 및 최대 3종 스펙 비교 기능을 구현한 카탈로그 페이지입니다.</p>
+        </div>
+        <div class="card-cta">
+          <span>PC 카탈로그 열기</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <a href="./halo_category_mobile.html" class="card">
+        <div>
+          <div class="card-num">04 · CATALOG (430PX MOBILE)</div>
+          <h2>HALO 카테고리 기어 (430px 모바일)</h2>
+          <p>430px 모바일 뷰포트에 맞춰 가로 컬렉션 칩, 바텀시트 필터·상세·비교함, 2열 그리드로 재설계한 모바일 전용 웹 버전입니다.</p>
+        </div>
+        <div class="card-cta">
+          <span>430px 모바일 열기</span>
+          <span>→</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <span>HALO KINETIC GEAR LAB · Designed by 박찬미</span>
+    <span>All pages &amp; assets synced automatically from Agent-main</span>
+  </footer>
+</body>
+</html>
