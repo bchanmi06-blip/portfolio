@@ -2182,11 +2182,11 @@
     <nav class="gnb" aria-label="Primary Navigation">
       <div class="gnb-inner">
         <div class="gnb-nav">
-          <a href="./브랜드 v4.html">브랜드</a>
+          <a href="./브랜드.html">브랜드</a>
           <a href="#core-gears">핵심 기어</a>
           <a href="#anatomy">기술·검증</a>
           <a href="#routine">루틴</a>
-          <a href="./카테고리 v1.html">전체 기어</a>
+          <a href="./카테고리.html">전체 기어</a>
         </div>
         <a href="#top" class="gnb-logo">HALO</a>
         <div class="gnb-actions">
@@ -2730,8 +2730,8 @@
         <div class="footer-col">
           <h4>EXPLORE</h4>
           <ul>
-            <li><a href="./브랜드 v4.html">브랜드 이야기</a></li>
-            <li><a href="./카테고리 v1.html">16종 전체 기어</a></li>
+            <li><a href="./브랜드.html">브랜드 이야기</a></li>
+            <li><a href="./카테고리.html">16종 전체 기어</a></li>
             <li><a href="#anatomy">기술 · 검증</a></li>
             <li><a href="#routine">운동 전·중·후 루틴</a></li>
           </ul>
@@ -3752,8 +3752,8 @@
           }
 
           for (let i = 1; i <= segU; i++) {
-            if (isTop) cIdx.push(0, i + 1, i);
-            else cIdx.push(0, i, i + 1);
+            if (isTop) cIdx.push(0, i, i + 1);
+            else cIdx.push(0, i + 1, i);
           }
 
           g.setAttribute('position', new THREE.Float32BufferAttribute(cPos, 3));
