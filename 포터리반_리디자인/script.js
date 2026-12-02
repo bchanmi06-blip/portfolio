@@ -20,7 +20,7 @@
         price: 7600000,
         priceText: '7,600,000원',
         primaryImg: './assets/product-new-featured.jpg',
-        detailImg: './assets/detail-sofa.jpg',
+        detailImg: './assets/hover-new-featured.jpg',
         detailLabel: 'CHENILLE PARCHMENT WEAVE'
       },
       items: [
@@ -33,7 +33,7 @@
           priceText: '1,980,000원',
           origPrice: '2,200,000원',
           primaryImg: './assets/product-new-1.jpg',
-          detailImg: './assets/detail-armchair.jpg',
+          detailImg: './assets/hover-new-1.jpg',
           detailLabel: 'LINEN & BRONZE NAILHEAD'
         },
         {
@@ -43,7 +43,7 @@
           price: 1200000,
           priceText: '1,200,000원',
           primaryImg: './assets/product-new-2.jpg',
-          detailImg: './assets/detail-table.jpg',
+          detailImg: './assets/hover-new-2.jpg',
           detailLabel: 'TUSCAN SOLID OAK GRAIN'
         },
         {
@@ -53,7 +53,7 @@
           price: 520000,
           priceText: '520,000원',
           primaryImg: './assets/product-new-3.jpg',
-          detailImg: './assets/detail-quilt.jpg',
+          detailImg: './assets/hover-new-3.jpg',
           detailLabel: 'VELVET & TARTAN QUILTING'
         },
         {
@@ -63,7 +63,7 @@
           price: 48000,
           priceText: '48,000원',
           primaryImg: './assets/product-new-4.jpg',
-          detailImg: './assets/detail-flute.jpg',
+          detailImg: './assets/hover-new-4.jpg',
           detailLabel: 'GOLD CONFETTI CRYSTAL',
           lightHeart: true
         }
@@ -534,8 +534,8 @@
   ------------------------------------------------------------------------ */
   function heartSvg() {
     return `
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 20.4C12 20.4 4 15.2 4 9.2C4 6.5 6.1 4.5 8.7 4.5C10.3 4.5 11.4 5.3 12 6.4C12.6 5.3 13.7 4.5 15.3 4.5C17.9 4.5 20 6.5 20 9.2C20 15.2 12 20.4 12 20.4Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg width="20" height="20" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+        <path d="M12 20.2C12 20.2 4.2 15.1 4.2 9.3C4.2 6.7 6.2 4.7 8.7 4.7C10.3 4.7 11.4 5.5 12 6.6C12.6 5.5 13.7 4.7 15.3 4.7C17.8 4.7 19.8 6.7 19.8 9.3C19.8 15.1 12 20.2 12 20.2Z" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     `;
   }
@@ -579,7 +579,8 @@
         <article class="product-featured" data-product-id="${f.id}">
           <div class="product-media-stack">
             <img src="${f.primaryImg}" alt="${f.name}" class="product-img product-img--primary" />
-            <img src="${f.detailImg}" alt="${f.name} 소재 디테일" class="product-img product-img--detail" />
+            <img src="${f.detailImg}" alt="${f.name} 스타일링 뷰" class="product-img product-img--detail" />
+            <div class="product-featured__hover-scrim" aria-hidden="true"></div>
           </div>
           <div class="product-featured__top">
             <p class="product-featured__eyebrow">${f.eyebrow}</p>

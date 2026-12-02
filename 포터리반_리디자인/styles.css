@@ -935,6 +935,20 @@ input:focus-visible {
   opacity: 1;
 }
 
+.product-featured__hover-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(18, 14, 10, 0.56) 0%, rgba(18, 14, 10, 0.16) 48%, rgba(18, 14, 10, 0.44) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 480ms var(--ease-luxury);
+}
+
+.product-featured:hover .product-featured__hover-scrim {
+  opacity: 1;
+}
+
 .product-featured__top {
   position: relative;
   z-index: 3;
@@ -948,6 +962,7 @@ input:focus-visible {
   letter-spacing: 0.14em;
   color: #7A736C;
   margin-bottom: 10px;
+  transition: color 360ms var(--ease-soft);
 }
 
 .product-featured__title {
@@ -956,6 +971,7 @@ input:focus-visible {
   letter-spacing: -0.025em;
   color: #1A1816;
   line-height: 1.32;
+  transition: color 360ms var(--ease-soft);
 }
 
 .product-featured__desc {
@@ -964,6 +980,7 @@ input:focus-visible {
   font-weight: 400;
   color: #55504B;
   line-height: 1.55;
+  transition: color 360ms var(--ease-soft);
 }
 
 .product-featured__price {
@@ -971,6 +988,20 @@ input:focus-visible {
   font-size: clamp(18px, 1.35vw, 24px);
   font-weight: 700;
   color: #1A1816;
+  transition: color 360ms var(--ease-soft);
+}
+
+.product-featured:hover .product-featured__eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.product-featured:hover .product-featured__title,
+.product-featured:hover .product-featured__price {
+  color: #FFFFFF;
+}
+
+.product-featured:hover .product-featured__desc {
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .product-featured__bottom {
@@ -1022,20 +1053,30 @@ input:focus-visible {
   background-color: var(--color-ivory);
 }
 
-/* Pure Clean Outline Heart Icon matching 4.jpg (No Circle Backdrop) */
+/* Pure Clean Outline Heart Icon matching 4.jpg (Fixed Aspect Ratio, Zero Deformation) */
 .wishlist-heart {
   position: absolute;
   right: 16px;
   bottom: 16px;
   z-index: 5;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
   filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.28));
-  transition: transform 280ms var(--ease-luxury), color 260ms;
+  transition: color 240ms var(--ease-soft);
+}
+
+.wishlist-heart svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .product-card--light-heart .wishlist-heart {
@@ -1043,14 +1084,17 @@ input:focus-visible {
   filter: none;
 }
 
+.product-card--light-heart:hover .wishlist-heart:not(.is-wished) {
+  color: rgba(255, 255, 255, 0.94);
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.34));
+}
+
 .wishlist-heart:hover {
-  transform: scale(1.14);
   color: var(--color-crimson);
 }
 
 .wishlist-heart.is-wished {
   color: var(--color-crimson);
-  animation: heartPop 340ms var(--ease-luxury);
 }
 
 .wishlist-heart.is-wished svg path {
@@ -1058,19 +1102,14 @@ input:focus-visible {
   stroke: var(--color-crimson);
 }
 
-@keyframes heartPop {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.24); }
-  100% { transform: scale(1); }
-}
-
 .product-card__info {
   padding-top: 12px;
 }
 
 .product-card__name {
-  font-size: clamp(13px, 0.8vw, 15px);
+  font-size: clamp(12.5px, 0.78vw, 14.5px);
   font-weight: 500;
+  letter-spacing: -0.025em;
   color: var(--color-ink);
   line-height: 1.4;
   transition: color var(--dur-fast);
