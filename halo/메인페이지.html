@@ -104,9 +104,76 @@
       max-width: 1920px;
       margin: 0 auto;
       padding: 0 clamp(20px, 3.65vw, 72px);
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
+      gap: 16px;
+    }
+
+    .top-announcement-left {
+      justify-self: start;
+      white-space: nowrap;
+    }
+
+    .top-announcement-devices {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(18px, 1.8vw, 28px);
+    }
+
+    .top-device-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #0f0f0f;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .top-device-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: #0f0f0f;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease-out-expo);
+    }
+
+    .top-device-link:hover::after,
+    .top-device-link:focus-visible::after,
+    .top-device-link:active::after,
+    .top-device-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .top-device-link:focus-visible {
+      outline: none;
+    }
+
+    .top-announcement-right {
+      justify-self: end;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 760px) {
+      .top-announcement-inner {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .top-announcement-left,
+      .top-announcement-right {
+        display: none;
+      }
     }
 
     .gnb {
@@ -2175,8 +2242,12 @@
   <header class="site-header" id="siteHeader">
     <div class="top-announcement">
       <div class="top-announcement-inner">
-        <span>BUILT FOR YOUR NEXT MOVE</span>
-        <span>HALO 첫 출시 · 얼리버드 15% 혜택</span>
+        <span class="top-announcement-left">BUILT FOR YOUR NEXT MOVE</span>
+        <div class="top-announcement-devices" aria-label="디바이스별 페이지 보기">
+          <a href="./모바일_메인페이지.html" target="_blank" rel="noopener noreferrer" class="top-device-link" data-device-link>모바일로 보기</a>
+          <a href="./아이패드_메인페이지.html" target="_blank" rel="noopener noreferrer" class="top-device-link" data-device-link>태블릿으로 보기</a>
+        </div>
+        <span class="top-announcement-right">HALO 첫 출시 · 얼리버드 15% 혜택</span>
       </div>
     </div>
     <nav class="gnb" aria-label="Primary Navigation">
@@ -4109,6 +4180,15 @@
         }
         renderLoop();
       })();
+
+      /* Top announcement device preview links active underline */
+      const topDeviceLinks = document.querySelectorAll('[data-device-link]');
+      topDeviceLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          topDeviceLinks.forEach((item) => item.classList.remove('is-active'));
+          link.classList.add('is-active');
+        });
+      });
 
     })();
   </script>
